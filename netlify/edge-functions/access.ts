@@ -13,7 +13,7 @@
 // Changing a password or removing it also closes that person's open sessions.
 
 import type { Config, Context } from "@netlify/edge-functions";
-import { COVER_IMAGE } from "./cover-image.ts";
+import { COVER_IMAGE } from "../lib/cover-image.ts";
 
 const COOKIE = "vsb_session";
 const SESSION_DAYS = 7;
