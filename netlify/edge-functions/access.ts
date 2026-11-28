@@ -13,6 +13,7 @@
 // Changing a password or removing it also closes that person's open sessions.
 
 import type { Config, Context } from "@netlify/edge-functions";
+import { COVER_IMAGE } from "./cover-image.ts";
 
 const COOKIE = "vsb_session";
 const SESSION_DAYS = 7;
@@ -124,10 +125,12 @@ function page(options: { selected?: string; error?: string; status?: number; loc
 <style>
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
-  body{font-family:"Nunito Sans","Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;color:#fff;
-    background:radial-gradient(1200px 700px at 50% -10%,#2f5272 0%,#223A50 55%,#17283a 100%);
-    display:flex;align-items:center;justify-content:center;padding:24px}
-  .card{width:100%;max-width:420px;background:rgba(255,255,255,.06);border:1px solid rgba(201,165,90,.35);
+  body{font-family:"Nunito Sans","Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;color:#fff;background:#16304a;
+    display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+  .bg{position:fixed;inset:-24px;z-index:0;
+    background:linear-gradient(180deg,rgba(16,39,64,.70),rgba(16,39,64,.82)),url('__COVER__') center/cover no-repeat;
+    filter:blur(2px) saturate(.9);transform:scale(1.05)}
+  .card{position:relative;z-index:1;width:100%;max-width:420px;background:rgba(16,39,64,.55);border:1px solid rgba(201,165,90,.35);
     border-radius:20px;padding:44px 36px 34px;box-shadow:0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
   .rule{width:56px;height:3px;background:#C9A55A;border-radius:2px;margin:0 auto 22px}
   h1{margin:0;text-align:center;font-weight:700;font-size:21px;letter-spacing:.22em;line-height:1.35}
@@ -151,7 +154,7 @@ function page(options: { selected?: string; error?: string; status?: number; loc
   .note{text-align:center;line-height:1.6;color:#dbe5ee;margin:6px 0 0}
   .foot{margin:26px 0 0;text-align:center;font-size:12px;line-height:1.55;color:#9fb3c6}
 </style></head>
-<body><main class="card">
+<body><div class="bg"></div><main class="card">
   <div class="rule"></div>
   <h1>VOYAGE SUMMARY<br>BUILDER</h1>
   <p class="sub">Private access</p>
@@ -163,7 +166,7 @@ function page(options: { selected?: string; error?: string; status?: number; loc
   if(eye&&pw){eye.addEventListener('click',function(){var s=pw.type==='password';pw.type=s?'text':'password';eye.textContent=s?'Hide':'Show';});}
 </script>
 </body></html>`;
-  return new Response(html, {
+  return new Response(html.replace("__COVER__", COVER_IMAGE), {
     status,
     headers: {
       "content-type": "text/html; charset=utf-8",
