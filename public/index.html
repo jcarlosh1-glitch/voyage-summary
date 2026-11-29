@@ -4416,6 +4416,36 @@ function autoNext(){
 }
 // Oceania Club credits by voyage length (staff hint for consecutive voyages).
 function clubCredits(n){ return n >= 158 ? 15 : n >= 100 ? 10 : n >= 65 ? 7 : n >= 55 ? 5 : n >= 45 ? 4 : n >= 35 ? 3 : n >= 25 ? 2 : n >= 1 ? 1 : 0; }
+// Staff only (editor, never on the guest page): price per day of each voyage and the difference between them.
+function staffPpd(c){
+  let el = $('ppdBox');
+  if (!el) { el = document.createElement('div'); el.id = 'ppdBox'; el.style.cssText = 'font-size:12px;color:#5a1f1f;background:#fdf0ee;border-left:3px solid #a11d1d;border-radius:6px;padding:6px 8px;margin-top:6px'; ($('clubHint') || $('b2bWarn')).after(el); }
+  const k = c && c.c;
+  const segs = (data && data.segDays || []);
+  const multi = !!(k && k.parts && segs.length === k.parts.length && segs.length > 1);
+  const parts = k ? (multi ? k.parts : [k.amount]) : [];
+  const days = multi ? segs : [parseInt((data && data.duration || '').match(/(\d+)/) ? data.duration.match(/(\d+)/)[1] : 0, 10) || 0];
+  if (!k || !days.every(d => d > 0)) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  const off = offerRows(k);
+  const list = parts.map((a, i) => {
+    if (off) return a + off[i].saved;
+    const w = data.webPromo;
+    return (promoIn(k) && w && w.pct > 0 && w.pct < 100) ? a * 100 / (100 - w.pct) : a;
+  });
+  const per = parts.map((a, i) => a / days[i]), perList = list.map((a, i) => a / days[i]);
+  const lo = Math.min.apply(null, per), cur = esc(k.currency);
+  const showList = list.some((a, i) => a - parts[i] > 0.005);
+  const sumD = days.reduce((a, b) => a + b, 0), sumF = parts.reduce((a, b) => a + b, 0), sumL = list.reduce((a, b) => a + b, 0);
+  const td = 'style="padding:1px 6px 1px 0;white-space:nowrap;text-align:right"', tl = 'style="padding:1px 6px 1px 0;white-space:nowrap"';
+  const rows = parts.map((a, i) => '<tr><td ' + tl + '>' + (multi ? 'Voyage ' + (i + 1) + ' · ' : '') + days[i] + ' days</td><td ' + td + '>' + cur + ' ' + fmt(per[i]) + '</td>' +
+    (multi ? '<td ' + td + '>' + (per[i] - lo < 0.005 ? 'lowest' : '+' + cur + ' ' + fmt(per[i] - lo)) + '</td>' : '') +
+    (showList ? '<td ' + td + '>' + cur + ' ' + fmt(perList[i]) + '</td>' : '') + '</tr>').join('');
+  const tot = multi ? '<tr style="font-weight:bold;border-top:1px solid #d9a0a0"><td ' + tl + '>All · ' + sumD + ' days</td><td ' + td + '>' + cur + ' ' + fmt(sumF / sumD) + '</td><td ' + td + '></td>' + (showList ? '<td ' + td + '>' + cur + ' ' + fmt(sumL / sumD) + '</td>' : '') + '</tr>' : '';
+  el.style.display = '';
+  el.innerHTML = '<b>Price per day</b> (for you, not printed) · per person, ' + esc(k.name) +
+    '<table style="border-collapse:collapse;margin-top:3px"><tr style="color:#8a4a4a"><td ' + tl + '></td><td ' + td + '>fare / day</td>' + (multi ? '<td ' + td + '>vs lowest</td>' : '') + (showList ? '<td ' + td + '>without offer / day</td>' : '') + '</tr>' + rows + tot + '</table>' +
+    '<div style="margin-top:3px">Your price after savings: <b>' + cur + ' ' + fmt(c.final / sumD) + '</b> per day (' + cur + ' ' + fmt(c.final) + ' for ' + sumD + ' days)</div>';
+}
 function clubHint(){
   let el = $('clubHint');
   if (!el) { el = document.createElement('div'); el.id = 'clubHint'; el.style.cssText = 'font-size:12px;color:#1f3a5f;background:#eef3f8;border-radius:6px;padding:6px 8px;margin-top:6px'; $('b2bWarn').after(el); }
@@ -4571,6 +4601,7 @@ function render(){
   const blocking = w.some(x => x.b);
   const c = calc();
   $('fareShow').textContent = c ? c.c.priceText + ' per person' : '-';
+  staffPpd(c);
 
   const perksIn = data.perks.filter((p, i) => state.perkStatus[i] === 'included');
   const perksChoose = data.perks.filter((p, i) => state.perkStatus[i] === 'choose');
