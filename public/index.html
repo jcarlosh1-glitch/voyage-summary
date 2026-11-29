@@ -190,6 +190,11 @@ td,th{border-bottom:1px solid #eee;padding:4px;text-align:left;vertical-align:to
 .csz{display:block;font-size:8.5px;line-height:1.1;color:#4f5a66;font-weight:normal;margin-left:14px}
 .szline{font-size:12px;color:#223A50;margin:2px 0 6px}
 .offerline{background:#fff7e0;border-left:3px solid #C9A55A;padding:3px 6px;font-size:11px;color:#6b4e00;margin-bottom:4px}
+.offerseg{background:#fff7e0;border-left:3px solid #C9A55A;padding:4px 6px;font-size:10.5px;color:#6b4e00;margin-bottom:4px}
+.offerseg table{width:100%;border-collapse:collapse;margin-top:2px}
+.offerseg th,.offerseg td{white-space:nowrap;padding:1px 3px;border:0;font-size:10.5px;text-align:left;background:none;color:#6b4e00}
+.offerseg .r{text-align:right}
+.offerseg tr.tot td{border-top:1px solid #d9b45a;font-weight:bold}
 .thsub{font-size:9px;font-weight:normal;color:#6b7785}
 .obbox{border:1.5px solid #223A50;border-radius:8px;padding:7px 10px;margin-top:8px;background:#f2f6fa}
 .obbox .obk{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#a8862f;font-weight:bold}
@@ -3449,7 +3454,7 @@ function mergeSegments(list){
     if (parts.some(x => !x)) return Object.assign({}, c, { status: 'Not offered in every segment' });
     const amount = parts.reduce((a, x) => a + x.amount, 0);
     const status = parts.some(x => x.status === 'Wait List') ? 'Wait List' : (parts.some(x => x.status === 'Guaranteed') ? 'Guaranteed' : parts[0].status);
-    return { name: c.name, priceText: c.currency + ' ' + money(amount), amount, currency: c.currency, status, perks: c.perks, size: c.size };
+    return { name: c.name, priceText: c.currency + ' ' + money(amount), amount, currency: c.currency, status, perks: c.perks, size: c.size, parts: parts.map(x => x.amount) };
   });
   // Shore excursion credit: each segment gets its own credit by its number of days; the total is the sum.
   const tierOf = n => n >= 26 ? 1200 : n >= 20 ? 1000 : n >= 14 ? 800 : n >= 10 ? 600 : n >= 1 ? 400 : 0;
@@ -3464,6 +3469,8 @@ function mergeSegments(list){
     voyageName: [...new Set(list.map(seg => seg.voyageName).filter(Boolean))].join(' + '),
     years: [(list[0].years || [])[0], (list[list.length - 1].years || []).slice(-1)[0]].filter(Boolean),
     segDays: list.map(seg => { const m = (seg.duration || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; }),
+    segPromos: list.map(seg => seg.webPromo || null),
+    webPromo: list.map(seg => seg.webPromo).find(Boolean) || null,
     categories,
     perks,
     itinerary: (() => {
@@ -3530,8 +3537,8 @@ function warnings(){
 // Web offer in the fare (e.g. "Enjoy 25% savings", categories A-B): the promotional fare already includes it,
 // so the 5% onboard saving is not added for those categories (unless the consultant unticks the option).
 function promoCovers(k){ return promoIn(k) && $('wpOn') && $('wpOn').checked; }
-function promoIn(k){
-  const w = data && data.webPromo;
+// One special offer (percent + category range) against one cabin category.
+function promoRange(w, k){
   if (!w || !k) return false;
   if (!w.from) return true;
   const code = (String(k.name).match(/^([A-Z]{1,3})(\d?)\s*[-–—]/) || []);
@@ -3539,8 +3546,42 @@ function promoIn(k){
   const a = w.from[0], b = w.to[0] || a, c = code[1];
   return c >= a && c <= b;
 }
+// With consecutive voyages each voyage can carry its own offer (e.g. Black Friday 25%, 10%, 15%).
+function multiPromo(){ return !!(data && data.segPromos && data.segPromos.length > 1 && data.segPromos.some(Boolean)); }
+function promoIn(k){
+  if (multiPromo()) return data.segPromos.some(w => promoRange(w, k));
+  return promoRange(data && data.webPromo, k);
+}
 function promoFoot(){
-  return data.categories.some(promoCovers) ? '<div class="note" style="font-size:10px">* ' + esc(t('Includes the {p}% special offer savings shown on our website; the onboard saving does not apply to these categories.', { p: data.webPromo.pct })) + '</div>' : '';
+  if (!data.categories.some(promoCovers)) return '';
+  if (multiPromo()) return '<div class="note" style="font-size:10px">* ' + esc(t('Includes the special offer of each voyage ({p}); the onboard saving applies only to voyages without a special offer.', { p: data.segPromos.map(w => w ? w.pct + '%' : '-').join(' / ') })) + '</div>';
+  return '<div class="note" style="font-size:10px">* ' + esc(t('Includes the {p}% special offer savings shown on our website; the onboard saving does not apply to these categories.', { p: data.webPromo.pct })) + '</div>';
+}
+// Per voyage: the fare of that voyage, its offer % and the saving already inside the fare (fare / (1 - p) - fare).
+function offerRows(k){
+  if (!multiPromo() || !k || !k.parts) return null;
+  return k.parts.map((amt, i) => {
+    const w = data.segPromos[i];
+    const on = promoRange(w, k) && w.pct > 0 && w.pct < 100;
+    return { i, amt, pct: on ? w.pct : 0, saved: on ? amt * w.pct / (100 - w.pct) : 0 };
+  });
+}
+function offerHtml(k){
+  const rows = offerRows(k);
+  if (rows && rows.some(r => r.pct > 0)) {
+    const f = soloOn() ? soloF() : 1, cur = esc(k.currency);
+    const days = (data.segDays || []);
+    const tr = rows.map(r => '<tr><td>' + esc(t('Voyage {n} \u00b7 {d} days', { n: r.i + 1, d: days[r.i] || '-' })) + '</td><td class="r">' + (r.pct ? r.pct + '%' : '-') + '</td><td class="r">' + cur + ' ' + fmt(r.amt * f) + '</td><td class="r">' + (r.saved ? cur + ' ' + fmt(r.saved * f) : '-') + '</td></tr>').join('');
+    const totA = rows.reduce((a, r) => a + r.amt, 0) * f, totS = rows.reduce((a, r) => a + r.saved, 0) * f;
+    return '<div class="offerseg"><b>' + esc(t('Special offer by voyage')) + '</b><table><tr><th></th><th class="r">' + esc(t('Offer')) + '</th><th class="r">' + esc(t('Promotional fare')) + '</th><th class="r">' + esc(t('Saving')) + '</th></tr>' + tr +
+      '<tr class="tot"><td colspan="2">' + esc(t('Total, all voyages')) + '</td><td class="r">' + cur + ' ' + fmt(totA) + '</td><td class="r">' + cur + ' ' + fmt(totS) + '</td></tr></table></div>';
+  }
+  return promoIn(k) ? '<div class="offerline">' + esc(t('Promotional fare includes the special offer: {p}% savings.', { p: data.webPromo.pct })) + '</div>' : '';
+}
+// Onboard saving base: with consecutive voyages and the box ticked, only the voyages whose category has no special offer.
+function onbBaseFor(base, k){
+  if (k && k.parts && multiPromo() && $('wpOn') && $('wpOn').checked) return k.parts.reduce((a, amt, i) => a + (promoRange(data.segPromos[i], k) ? 0 : amt), 0);
+  return promoCovers(k) ? 0 : base;
 }
 function onbFor(k){ return promoCovers(k) ? 0 : ($('onbOn').checked ? parseFloat($('onbPct').value) || 0 : 0); }
 function discountSteps(base, k){
@@ -3548,7 +3589,8 @@ function discountSteps(base, k){
   const steps = [];
   let run = base;
   const pp = parseFloat($('promoPct').value) || 0;
-  if ($('onbOn').checked && !promoCovers(k)) { const d = run * op / 100; run -= d; steps.push([t('Onboard Savings ({p}%)', { p: op }), -d]); }
+  const ob = onbBaseFor(base, k);
+  if ($('onbOn').checked && ob > 0) { const d = ob * op / 100; run -= d; steps.push([t('Onboard Savings ({p}%)', { p: op }), -d]); }
   if ($('consOn').checked && !($('pubOn') && $('pubOn').checked)) { const d = run * cp / 100; run -= d; steps.push([t('Consecutive Voyage Savings ({p}%)', { p: cp }), -d]); }
   return { steps, final: run };
 }
@@ -3612,7 +3654,7 @@ function calc(){
 function buildForm(){
   const wp = data.webPromo;
   $('wpBox').hidden = !wp; $('wpOn').checked = false;
-  $('wpText').textContent = wp ? wp.text + (wp.applies ? ' (' + wp.applies + ')' : ' (all categories)') : '';
+  $('wpText').textContent = multiPromo() ? data.segPromos.map((w, i) => 'Voyage ' + (i + 1) + ': ' + (w ? w.pct + '%' + (w.applies ? ' (' + w.applies + ')' : ' (all categories)') : 'no offer')).join(' \u00b7 ') : (wp ? wp.text + (wp.applies ? ' (' + wp.applies + ')' : ' (all categories)') : '');
   const w = warnings();
   (window.__b2bGaps || []).forEach(g => w.unshift({ b: false, t: 'Back-to-back not consecutive: ' + g }));
   if (w.some(x => x.b) && $('update')) $('update').open = true;
@@ -3858,6 +3900,12 @@ const PORTS = [
 // ---- Sheet language. Automatic: Brazil -> Portuguese, every other market -> English. Can be changed by hand.
 const I18N = {
   pt: {
+    "Offer": "Oferta",
+    "Saving": "Economia",
+    "Special offer by voyage": "Oferta especial por viagem",
+    "Voyage {n} \u00b7 {d} days": "Viagem {n} \u00b7 {d} dias",
+    "Total, all voyages": "Total, todas as viagens",
+    "Includes the special offer of each voyage ({p}); the onboard saving applies only to voyages without a special offer.": "Inclui a oferta especial de cada viagem ({p}); a economia a bordo aplica-se apenas às viagens sem oferta especial.",
     "Voyage {n} begins": "Início da viagem {n}",
     "Voyage {n} ends": "Fim da viagem {n}",
     "Stateroom / suite": "Cabine / suíte",
@@ -3931,6 +3979,12 @@ const I18N = {
     'Arrive': 'Chegada', 'Depart': 'Partida', 'Embark': 'Embarque', 'Disembark': 'Desembarque', 'At Sea': 'Em navegação'
   },
   de: {
+    "Offer": "Angebot",
+    "Saving": "Ersparnis",
+    "Special offer by voyage": "Sonderangebot je Reise",
+    "Voyage {n} \u00b7 {d} days": "Reise {n} \u00b7 {d} Tage",
+    "Total, all voyages": "Gesamt, alle Reisen",
+    "Includes the special offer of each voyage ({p}); the onboard saving applies only to voyages without a special offer.": "Enthält das Sonderangebot jeder Reise ({p}); die Bordersparnis gilt nur für Reisen ohne Sonderangebot.",
     "Voyage {n} begins": "Beginn Reise {n}",
     "Voyage {n} ends": "Ende Reise {n}",
     "Stateroom / suite": "Kabine / Suite",
@@ -4004,6 +4058,12 @@ const I18N = {
     'Arrive': 'Ankunft', 'Depart': 'Abfahrt', 'Embark': 'Einschiffung', 'Disembark': 'Ausschiffung', 'At Sea': 'Seetag'
   },
   es: {
+    "Offer": "Oferta",
+    "Saving": "Ahorro",
+    "Special offer by voyage": "Oferta especial por crucero",
+    "Voyage {n} \u00b7 {d} days": "Crucero {n} \u00b7 {d} días",
+    "Total, all voyages": "Total, todos los cruceros",
+    "Includes the special offer of each voyage ({p}); the onboard saving applies only to voyages without a special offer.": "Incluye la oferta especial de cada crucero ({p}); el ahorro a bordo se aplica solo a los cruceros sin oferta especial.",
     "Voyage {n} begins": "Comienza el crucero {n}",
     "Voyage {n} ends": "Termina el crucero {n}",
     "Stateroom / suite": "Camarote / suite",
@@ -4564,7 +4624,7 @@ function render(){
       <div>
         <h3>${gen ? t('Booking benefits') : t(curSuite() ? 'Your suite and fare' : 'Your stateroom and fare')}</h3>
         ${gen ? benefitsUl : ''}
-        ${!gen && c && promoIn(c.c) ? '<div class="offerline">' + esc(t('Promotional fare includes the special offer: {p}% savings.', { p: data.webPromo.pct })) + '</div>' : ''}
+        ${!gen && c ? offerHtml(c.c) : ''}
         ${!gen && c ? `<div class="note" style="font-size:11px;margin-bottom:4px">${t('Promotional fare')} <span style="white-space:nowrap">${esc(c.c.priceText)}</span>${c.steps.map(s => ' · ' + esc(s[0]) + ' <span style="white-space:nowrap">' + esc(c.c.currency) + ' ' + fmt(s[1]) + '</span>').join('')}</div>` : ''}
         ${!gen && c ? `<div class="pricecard${/wait/i.test(c.c.status||'') ? ' wl' : ''}">${/wait/i.test(c.c.status||'') ? '<div class="wl-tag">' + esc(t('Wait List')) + '</div>' : ''}
           <div class="pc-label">${soloOn() ? t('Your price, single traveler') : t('Your price per person')}</div>
@@ -4765,10 +4825,10 @@ function snapshot(){
   const pk = list => list.map(x => { const k = keys.findIndex(y => amenKey(y) === amenKey(String(x).replace(/[+*]+$/, ''))); return k >= 0 ? k : x; });
   const cats = gen ? data.categories.map(k => Object.assign({}, k, { perks: [] })) : [Object.assign({}, data.categories[state.cat], { perks: pk(shownPerks(data.categories[state.cat])) })];
   // Compact form: short keys, itinerary as arrays, standard fare conditions as a flag, no empty fields.
-  const d = { y: data.years || [], sd: data.segDays || [], t: data.title, n: data.voyageName, s: data.ship, du: data.duration, dt: data.dates, p: data.perks, w: data.webPromo, ca: data.capturedAt,
+  const d = { y: data.years || [], sd: data.segDays || [], t: data.title, n: data.voyageName, s: data.ship, du: data.duration, dt: data.dates, p: data.perks, w: data.webPromo, sp: multiPromo() ? data.segPromos.map(w => w ? [w.pct, w.from || '', w.to || ''] : 0) : undefined, ca: data.capturedAt,
     dc: data.disclaimer === STD_DISC ? 1 : data.disclaimer,
     i: data.itinerary.map(x => { const fl = (x.segStart ? 1 : 0) | (x.segEnd ? 2 : 0); const r = [x.label, x.details]; if (fl || x.seg || x.segSwitch) r.push(fl, x.seg || 0, x.segSwitch ? [x.segSwitch.from, x.segSwitch.to] : 0); return r; }),
-    c: cats.map(k => [k.name, k.priceText, k.amount, k.currency, k.status, k.size ? [k.size.ft, k.size.m2] : 0, k.perks]) };
+    c: cats.map(k => [k.name, k.priceText, k.amount, k.currency, k.status, k.size ? [k.size.ft, k.size.m2] : 0, k.perks].concat(k.parts ? [k.parts] : [])) };
   const f = {};
   FIELD_IDS.forEach(id => { const e = $(id); if (!e) return; const v = e.type === 'checkbox' ? (e.checked ? 1 : 0) : e.value; if (v !== '' && v !== 0) f[id] = v; });
   f.lang = lang();
@@ -4796,10 +4856,10 @@ async function openViewer(){
   document.body.classList.add('viewer');
   if (!snap || !snap.d) { $('sheet').innerHTML = '<p style="font-size:18px">Sorry, this link could not be opened. Please ask the Future Cruise team for a new one.</p>'; return true; }
   const keys = Object.keys(AMEN_RAW), z = snap.d;
-  data = { years: z.y || [], segDays: z.sd || [], title: z.t || '', voyageName: z.n || '', ship: z.s || '', duration: z.du || '', dates: z.dt || [], perks: z.p || [], webPromo: z.w || null, capturedAt: z.ca || '',
+  data = { years: z.y || [], segDays: z.sd || [], title: z.t || '', voyageName: z.n || '', ship: z.s || '', duration: z.du || '', dates: z.dt || [], perks: z.p || [], webPromo: z.w || null, segPromos: z.sp ? z.sp.map(r => r ? { pct: r[0], from: r[1] || '', to: r[2] || '' } : null) : undefined, capturedAt: z.ca || '',
     disclaimer: z.dc === 1 ? STD_DISC : (z.dc || ''), promo: null, sourceUrl: '',
     itinerary: (z.i || []).map(r => { const o = { label: r[0], details: r[1] || [] }; if (r.length > 2) { o.segStart = !!(r[2] & 1); o.segEnd = !!(r[2] & 2); o.seg = r[3] || undefined; if (r[4]) o.segSwitch = { from: r[4][0], to: r[4][1] }; } return o; }),
-    categories: (z.c || []).map(r => ({ name: r[0], priceText: r[1], amount: r[2], currency: r[3], status: r[4], size: r[5] ? { ft: r[5][0], m2: r[5][1] } : null, perks: (r[6] || []).map(x => typeof x === 'number' ? keys[x] : x) })) };
+    categories: (z.c || []).map(r => ({ name: r[0], priceText: r[1], amount: r[2], currency: r[3], status: r[4], size: r[5] ? { ft: r[5][0], m2: r[5][1] } : null, perks: (r[6] || []).map(x => typeof x === 'number' ? keys[x] : x), parts: r[7] || undefined })) };
   state.cat = 0; state.perkStatus = snap.ps || data.perks.map(() => 'choose');
   Object.keys(snap.f || {}).forEach(id => { const e = $(id); if (!e) return; if (e.type === 'checkbox') e.checked = !!snap.f[id]; else e.value = snap.f[id]; });
   if (!['en', 'pt', 'es', 'de'].includes($('lang').value)) $('lang').value = 'en';
