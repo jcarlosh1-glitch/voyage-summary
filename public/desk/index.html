@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JC Cruise Desk</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 800;src:local('Nunito Sans')}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#eef1f4;font-family:'Nunito Sans',Arial,sans-serif;color:#223A50}
+  .wrap{display:flex;height:100vh}
+  nav{flex:0 0 240px;background:#17293A;color:#FBFBF8;padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .logo{width:38px;height:38px;border-radius:50%;border:2px solid #C9A55A;display:flex;align-items:center;justify-content:center;font-weight:800;color:#C9A55A;font-size:14px}
+  .brand b{display:block;font-size:17px}.brand small{font-size:12px;color:#b9c6d3}
+  nav button{font:600 15px 'Nunito Sans',Arial,sans-serif;text-align:left;color:#FBFBF8;background:transparent;border:0;border-radius:10px;padding:12px 14px;min-height:44px;cursor:pointer}
+  nav button:hover{background:#223A50}
+  nav button.on{background:#C9A55A;color:#17293A;font-weight:800}
+  .foot{margin-top:auto;font-size:12px;color:#b9c6d3;border-top:1px solid #2d4560;padding-top:12px;display:flex;flex-direction:column;gap:6px}
+  .foot a{color:#dfe7ef}
+  main{flex:1;min-width:0;position:relative}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+  iframe.on{display:block}
+  @media (max-width:760px){
+    .wrap{flex-direction:column;height:auto}
+    nav{flex:none;flex-direction:row;flex-wrap:wrap;padding:10px;gap:4px}
+    .brand,.foot{display:none}
+    nav button{flex:1 1 30%;text-align:center;padding:10px 6px;font-size:14px}
+    main{height:calc(100vh - 70px)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Tools">
+    <div class="brand"><div class="logo">JC</div><div><b>Cruise Desk</b><small>Future Cruise Consultant</small></div></div>
+    <button type="button" data-t="summary">Voyage Summary</button>
+    <button type="button" data-t="itin">Itineraries &amp; Promotions</button>
+    <button type="button" data-t="map">Ports Map</button>
+    <div class="foot">
+      <a id="full" href="/" target="_blank" rel="noopener">Open this tool full screen ↗</a>
+      <span>Private access · JC &amp; Taarun</span>
+    </div>
+  </nav>
+  <main>
+    <iframe id="f-summary" title="Voyage Summary" data-src="/"></iframe>
+    <iframe id="f-itin" title="Itineraries and Promotions" data-src="/itineraries/"></iframe>
+    <iframe id="f-map" title="Ports Map" data-src="/map/"></iframe>
+  </main>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('nav button'), full=document.getElementById('full');
+  function show(t){
+    tabs.forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+    document.querySelectorAll('iframe').forEach(function(f){
+      var on=f.id==='f-'+t; f.classList.toggle('on',on);
+      if(on&&!f.src)f.src=f.dataset.src;
+      if(on)full.href=f.dataset.src;
+    });
+    try{history.replaceState(null,'','#'+t)}catch(e){}
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
+  var h=location.hash.slice(1); show(['summary','itin','map'].indexOf(h)>=0?h:'summary');
+})();
+</script>
+</body>
+</html>
