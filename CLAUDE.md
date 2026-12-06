@@ -37,3 +37,13 @@ https://youtube.com/shorts/aX7QAfld7hs). Para cada una, qué usar en estas sesio
 - El mapa usa la costa de Natural Earth (dominio público) y los puertos de UN/LOCODE más una
   lista de nombres añadidos a mano. Si el usuario da puertos que no salen, añadirlos ahí.
 - Hablar con el usuario en español, sin tecnicismos.
+
+## Instagram (skills /ig-*)
+
+- En `.claude/skills/ig-*` están las 13 skills de instagram-agent-skill (Jake Schincariol, MIT).
+  Guía en español: `instagram/README.md`.
+- Hay varias cuentas. Donde las skills dicen `~/.claude/instagram/` (voice.md, swipe.md, plan.md,
+  log.md), usar en su lugar `instagram/<cuenta>/` de este repositorio. Si no está claro para qué
+  cuenta es el trabajo, preguntarlo. Si la cuenta no tiene carpeta, crearla desde `instagram/_plantilla/`.
+- Nunca publicar, comentar, seguir ni mandar mensajes en Instagram por el usuario: solo escribir
+  los textos para que él los publique.
