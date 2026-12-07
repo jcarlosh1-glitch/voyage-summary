@@ -37,3 +37,29 @@ https://youtube.com/shorts/aX7QAfld7hs). Para cada una, qué usar en estas sesio
 - El mapa usa la costa de Natural Earth (dominio público) y los puertos de UN/LOCODE más una
   lista de nombres añadidos a mano. Si el usuario da puertos que no salen, añadirlos ahí.
 - Hablar con el usuario en español, sin tecnicismos.
+
+## Lista de seguridad (pedida por JC el 8 dic 2026)
+
+Copiada del vídeo https://youtube.com/shorts/1FZ2aWNzYvQ. Repasarla antes de publicar cualquier
+app nueva o cambio grande, y decir en el informe qué se ha encontrado y qué se ha arreglado.
+Lo que no aplique a una app (por ejemplo, pagos en una app sin pagos) se dice y se salta.
+
+1. Entrada: acceso con contraseña bien hecho; las zonas de administración, cerradas.
+2. Claves: ninguna clave en el navegador ni en el código; van en las variables de Netlify.
+   Revisar esas variables.
+3. Datos: base de datos protegida y consultas con parámetros.
+4. Conexión: siempre https.
+5. Contraseñas: nunca guardadas tal cual.
+6. Formularios: comprobados en el servidor; protección contra código colado en la página (XSS)
+   y contra envíos desde otra web (CSRF).
+7. Vigilancia: registrar la actividad sospechosa y poner límite de intentos y de peticiones.
+8. Navegador: cabeceras de seguridad, acceso desde otras webs restringido (CORS), cookies de
+   sesión seguras.
+9. Recuperación: los enlaces para recuperar la contraseña caducan.
+10. Archivos: limitar tipo y tamaño de lo que se sube.
+11. Dinero: precios y pagos comprobados en el servidor.
+12. Publicación: modo de pruebas apagado; sin archivos a la vista que no deban verse.
+13. Piezas de terceros: actualizar las que tengan fallos y quitar las que no se usen.
+14. Historial: buscar claves filtradas en git; si aparece alguna, anularla y cambiarla
+     (eso lo hace JC, con su cuenta).
+15. Al final: probar las protecciones y dar el informe.

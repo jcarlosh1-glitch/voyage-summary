@@ -92,6 +92,26 @@ async function isSignedIn(request: Request): Promise<boolean> {
 const cookieHeader = (value: string, maxAge: number) =>
   `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 
+// Extra locks sent with every answer: the site cannot be shown inside another
+// website, files are read only as what they say they are, the private address is
+// not passed on to other sites, and camera, microphone and location stay off.
+const SECURITY_HEADERS: Record<string, string> = {
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "referrer-policy": "no-referrer",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+const APP_CSP = "frame-ancestors 'self'";
+// The sign-in page may only use what is written inside it and send its form here.
+const LOGIN_CSP =
+  "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; " +
+  "form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+
+function secure(headers: Headers, csp: string) {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+  headers.set("content-security-policy", csp);
+}
+
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
@@ -166,7 +186,7 @@ function page(options: { selected?: string; error?: string; status?: number; loc
   if(eye&&pw){eye.addEventListener('click',function(){var s=pw.type==='password';pw.type=s?'text':'password';eye.textContent=s?'Hide':'Show';});}
 </script>
 </body></html>`;
-  return new Response(html.replace("__COVER__", COVER_IMAGE), {
+  const response = new Response(html.replace("__COVER__", COVER_IMAGE), {
     status,
     headers: {
       "content-type": "text/html; charset=utf-8",
@@ -174,6 +194,8 @@ function page(options: { selected?: string; error?: string; status?: number; loc
       "x-robots-tag": "noindex, nofollow",
     },
   });
+  secure(response.headers, LOGIN_CSP);
+  return response;
 }
 
 export default async (request: Request, context: Context) => {
@@ -194,10 +216,20 @@ export default async (request: Request, context: Context) => {
     const out = new Response(response.body, response);
     out.headers.set("cache-control", "private, max-age=0, must-revalidate");
     out.headers.set("x-robots-tag", "noindex, nofollow");
+    secure(out.headers, APP_CSP);
     return out;
   }
 
   if (request.method === "POST") {
+    // A sign-in sent from another website is refused.
+    const origin = request.headers.get("origin");
+    let foreign = false;
+    try {
+      foreign = !!origin && origin !== "null" && new URL(origin).host !== url.host;
+    } catch {
+      foreign = true;
+    }
+    if (foreign) return page({ status: 403, error: "Please sign in from this page." });
     const form = await request.formData().catch(() => null);
     const who = String(form?.get("who") ?? "");
     const typed = String(form?.get("password") ?? "");
