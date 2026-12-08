@@ -53,7 +53,8 @@ async function sameText(a: string, b: string): Promise<boolean> {
 }
 
 function passwordOf(acc: Account): string {
-  const value = Netlify.env.get(acc.env) ?? "";
+  // Spaces before or after (easy to paste by mistake) do not count.
+  const value = (Netlify.env.get(acc.env) ?? "").trim();
   return value.length >= MIN_LENGTH ? value : ""; // too short or empty = cancelled
 }
 
@@ -118,8 +119,9 @@ const escapeHtml = (s: string) =>
   );
 
 function page(options: { selected?: string; error?: string; status?: number; locked?: boolean }) {
-  const { selected = "jc", error = "", status = 200, locked = false } = options;
-  const names = ACCOUNTS.map(
+  const { selected = "", error = "", status = 200, locked = false } = options;
+  // No name is chosen at first, so nobody tries their password as "JC" by mistake.
+  const names = `<option value="" disabled${selected ? "" : " selected"}>Choose your name</option>` + ACCOUNTS.map(
     (a) =>
       `<option value="${a.id}"${a.id === selected ? " selected" : ""}>${escapeHtml(a.label)}</option>`,
   ).join("");
@@ -127,7 +129,7 @@ function page(options: { selected?: string; error?: string; status?: number; loc
     ? `<p class="note">Access has not been set up yet.<br>Please contact JC.</p>`
     : `<form method="post" action="/" autocomplete="on">
         <label for="who">Name</label>
-        <div class="field"><select id="who" name="who" autocomplete="username">${names}</select></div>
+        <div class="field"><select id="who" name="who" autocomplete="username" required>${names}</select></div>
         <label for="pw">Password</label>
         <div class="field pw">
           <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
@@ -232,7 +234,7 @@ export default async (request: Request, context: Context) => {
     if (foreign) return page({ status: 403, error: "Please sign in from this page." });
     const form = await request.formData().catch(() => null);
     const who = String(form?.get("who") ?? "");
-    const typed = String(form?.get("password") ?? "");
+    const typed = String(form?.get("password") ?? "").trim();
     const acc = active.find((a) => a.id === who);
     if (acc && (await sameText(typed, passwordOf(acc)))) {
       return new Response(null, {
@@ -245,7 +247,7 @@ export default async (request: Request, context: Context) => {
       });
     }
     await new Promise((r) => setTimeout(r, 1200)); // slows down guessing
-    return page({ selected: who || "jc", error: "That name and password do not match.", status: 401 });
+    return page({ selected: who, error: "That name and password do not match.", status: 401 });
   }
 
   const root = url.pathname === "/" || url.pathname === "/index.html";
