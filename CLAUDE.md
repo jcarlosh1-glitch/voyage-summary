@@ -21,6 +21,31 @@ https://youtube.com/shorts/aX7QAfld7hs). Para cada una, qué usar en estas sesio
    Equivalente: Claude in Chrome (skill chrome-browser). Solo funciona con el ordenador del
    usuario conectado a la sesión; pedir permiso antes de usarlo.
 
+## Herramientas de diseño (pedidas por JC el 8 dic 2026)
+
+Sacadas del vídeo https://youtube.com/shorts/FNQ8WJa786M ("5 herramientas para que tus apps no
+parezcan de 2006"). Copiadas de sus fuentes originales (licencias MIT / Apache) en
+`.claude/skills/`, así que cualquier sesión de este repositorio las tiene:
+
+1. **Taste Skill** (`design-taste-frontend`, de Leonxlnx/taste-skill): criterio estético para que
+   la web se vea profesional y no "hecha por IA". Trae un comprobador que mira la página en un
+   navegador real a varios tamaños. Necesita Node 22+ y Chromium (ya están).
+2. **Guías de diseño web** (`web-design-guidelines`, de Vercel): revisa lo que ya está hecho contra
+   las guías de interfaz de Vercel y da la lista de fallos con archivo y línea. Usarla antes de
+   publicar un cambio visible.
+3. **Awesome Design** (`awesome-design`, de VoltAgent/awesome-design-md): 134 sistemas de diseño
+   (colores, letras, espacios, componentes) de webs reales como Apple, Airbnb o Stripe, para
+   tener una referencia clara. Se toma el estilo, nunca el logo ni el nombre de otra marca.
+4. **Image to Code** (`image-to-code`, de Leonxlnx/imagegen-skills): de una imagen de diseño
+   (una captura que mande JC, o una generada) a una web que se le parezca lo más posible.
+5. **Playwright CLI** (`playwright-cli`, de Microsoft): Claude abre el navegador, usa la web, hace
+   capturas y comprueba lo que ha construido. Instalar en cada sesión nueva con
+   `npm i -g @playwright/cli@latest`; usa el Chromium que ya trae el contenedor.
+
+Orden de trabajo para cualquier cambio visual: referencia (Awesome Design o la imagen de JC) →
+construir con Taste Skill / Image to Code → revisar con las guías de diseño web → abrir y mirar
+con Playwright antes de darlo por bueno.
+
 ## Datos del proyecto
 
 - Netlify publica solo la carpeta `public/` (ver `netlify.toml`); el resto del repositorio no se ve en la web.
