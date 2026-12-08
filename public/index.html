@@ -78,7 +78,7 @@ body.ed.sheetonly .wrap, body.viewer .wrap{display:block}
 .e-sub{font-size:12.5px;color:#6b5a2a;margin-top:6px}
 .e-ok{margin-top:10px;background:#e6f4ea;color:#1b6b34;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:600}
 .e-ok:empty{display:none}
-#editor select,#editor input[type=text],#editor input:not([type]),#editor input[type=number]{font-family:inherit;font-size:15px;border:1.5px solid #d5dce3;border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box;color:#223A50;background:#fff}
+#editor select,#editor input[type=text],#editor input:not([type]),#editor input[type=number],#editor input[type=email],#editor input[type=tel]{font-family:inherit;font-size:15px;border:1.5px solid #d5dce3;border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box;color:#223A50;background:#fff}
 #editor #cat{border:2px solid #223A50;font-weight:700;font-size:16px;padding:10px}
 .e-seg{display:flex;background:#eef1f4;border-radius:10px;padding:3px;margin-top:10px;gap:3px}
 .e-seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:8px;font:inherit;font-size:14px;color:#56677a;cursor:pointer}
@@ -321,6 +321,12 @@ html.showcover #cover{display:flex}
 @media screen and (max-width:600px){
   body.ed .wrap{padding:10px}
 }
+/* Mouse hover feedback (computers only; phones and printing unchanged) */
+@media (hover:hover) and (pointer:fine){
+  button:not(:disabled):not(#cvStart):hover{filter:brightness(.94);outline:2px solid #223A50;outline-offset:2px}
+  details > summary:hover{color:#8a6d1f}
+  body:not(.viewer) #sheet tr[data-idx]:hover td{background:#f6f1e3}
+}
 </style>
 <script>if(!/^#q=/.test(location.hash))document.documentElement.classList.add('showcover');</script>
 </head>
@@ -428,13 +434,13 @@ html.showcover #cover{display:flex}
       <label>Stateroom / suite: <input id="guestCabin" size="10" placeholder="9012"></label>
     </div>
     <div class="row">
-      <label>Your name: <input id="sigName" size="24" placeholder="Name Surname"></label>
-      <label>Title: <input id="sigTitle" size="22" placeholder="Future Cruise Consultant"></label>
+      <label>Your name: <input id="sigName" name="sigName" size="24" autocomplete="name" placeholder="Name Surname"></label>
+      <label>Title: <input id="sigTitle" name="sigTitle" size="22" autocomplete="organization-title" placeholder="Future Cruise Consultant"></label>
       <label>Ship: <input id="sigShip" size="16" placeholder="Oceania ..."></label>
     </div>
     <div class="row">
-      <label>Email: <input id="sigEmail" size="26"></label>
-      <label>Phone / WhatsApp: <input id="sigPhone" size="18"></label>
+      <label>Email: <input id="sigEmail" name="sigEmail" type="email" size="26" autocomplete="email" inputmode="email" spellcheck="false" placeholder="name@example.com"></label>
+      <label>Phone / WhatsApp: <input id="sigPhone" name="sigPhone" type="tel" size="18" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123"></label>
     </div>
   </details>
   <details id="nextBox" style="margin-top:8px">
