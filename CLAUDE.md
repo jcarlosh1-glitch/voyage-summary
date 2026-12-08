@@ -88,3 +88,19 @@ Lo que no aplique a una app (por ejemplo, pagos en una app sin pagos) se dice y 
 14. Historial: buscar claves filtradas en git; si aparece alguna, anularla y cambiarla
      (eso lo hace JC, con su cuenta).
 15. Al final: probar las protecciones y dar el informe.
+
+### Auditoría a fondo con equipo de agentes (pedida por JC el 8 dic 2026)
+
+Sacada del vídeo https://youtube.com/shorts/tqlIyKwCOXk. Skill `security-audit` (de
+cloudflare/security-audit-skill, MIT) copiada en `.claude/skills/security-audit/`; resumen en
+castellano en `LEEME-JC.md` de esa carpeta. Antes de publicar una app nueva o un cambio grande:
+
+1. Plano de la app con cada puerta de entrada.
+2. Cazadores, cada uno con un tipo de ataque (entrar sin contraseña, ver datos de otro cliente,
+   engañar al chatbot…).
+3. Cada fallo lo revisa un agente nuevo que intenta tumbarlo.
+4. Informe en tres montones: demostrado, falta comprobar, descartado.
+5. Pasarla al menos dos veces (una sola pasada encuentra más o menos la mitad).
+
+Solo código y pruebas locales con datos inventados; nunca atacar la web publicada ni datos reales.
+El informe se guarda fuera del repositorio para que Netlify no lo publique.
