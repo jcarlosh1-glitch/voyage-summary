@@ -118,8 +118,8 @@ const escapeHtml = (s: string) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
   );
 
-function page(options: { selected?: string; error?: string; status?: number; locked?: boolean }) {
-  const { selected = "", error = "", status = 200, locked = false } = options;
+function page(options: { selected?: string; error?: string; status?: number; locked?: boolean; path?: string }) {
+  const { selected = "", error = "", status = 200, locked = false, path = "/" } = options;
   // No name is chosen at first, so nobody tries their password as "JC" by mistake.
   const names = `<option value="" disabled${selected ? "" : " selected"}>Choose your name</option>` + ACCOUNTS.map(
     (a) =>
@@ -127,7 +127,7 @@ function page(options: { selected?: string; error?: string; status?: number; loc
   ).join("");
   const body = locked
     ? `<p class="note">Access has not been set up yet.<br>Please contact JC.</p>`
-    : `<form method="post" action="/" autocomplete="on">
+    : `<form method="post" action="${escapeHtml(path)}" autocomplete="on">
         <label for="who">Name</label>
         <div class="field"><select id="who" name="who" autocomplete="username" required>${names}</select></div>
         <label for="pw">Password</label>
@@ -200,6 +200,14 @@ function page(options: { selected?: string; error?: string; status?: number; loc
   return response;
 }
 
+// Where to go after signing in: the page that was asked for, or the
+// Cruise Desk menu (Voyage Summary, Itineraries & Promotions, Ports Map)
+// when the address was just the home page. Only addresses of this site.
+function afterSignIn(pathname: string): string {
+  if (pathname === "/" || pathname === "/index.html") return "/desk/";
+  return /^\/[^/\\]/.test(pathname) ? pathname : "/desk/";
+}
+
 export default async (request: Request, context: Context) => {
   const url = new URL(request.url);
   const active = ACCOUNTS.filter((a) => passwordOf(a));
@@ -231,7 +239,7 @@ export default async (request: Request, context: Context) => {
     } catch {
       foreign = true;
     }
-    if (foreign) return page({ status: 403, error: "Please sign in from this page." });
+    if (foreign) return page({ status: 403, error: "Please sign in from this page.", path: url.pathname });
     const form = await request.formData().catch(() => null);
     const who = String(form?.get("who") ?? "");
     const typed = String(form?.get("password") ?? "").trim();
@@ -240,18 +248,18 @@ export default async (request: Request, context: Context) => {
       return new Response(null, {
         status: 303,
         headers: {
-          location: "/",
+          location: afterSignIn(url.pathname),
           "set-cookie": cookieHeader(await makeToken(acc, passwordOf(acc)), SESSION_DAYS * 86400),
           "cache-control": "no-store",
         },
       });
     }
     await new Promise((r) => setTimeout(r, 1200)); // slows down guessing
-    return page({ selected: who, error: "That name and password do not match.", status: 401 });
+    return page({ selected: who, error: "That name and password do not match.", status: 401, path: url.pathname });
   }
 
   const root = url.pathname === "/" || url.pathname === "/index.html";
-  return page({ status: root ? 200 : 401 });
+  return page({ status: root ? 200 : 401, path: url.pathname });
 };
 
 export const config: Config = { path: "/*", onError: "fail" };
