@@ -46,6 +46,7 @@ a otro formato. Orden de arreglos:
 | Fallo | Arreglo |
 |---|---|
 | Formato de imagen (PNG, webp…) | Pasar a JPG, subir a Drive, crear la publicación de nuevo para dentro de 2–3 minutos |
+| TikTok: «account type does not allow… PUBLIC_TO_EVERYONE» | La cuenta de TikTok está en privada: solo JC puede ponerla pública (Perfil → ☰ → Ajustes y privacidad → Privacidad → quitar «Cuenta privada»). Avisarle y reenviar en cuanto diga «ya» (visto el 10 dic 2026) |
 | Red desconectada o token caducado | Mandar a JC el enlace de `getConnectionsUrl` para reconectar; en cuanto diga «ya», reenviar |
 | Texto demasiado largo / dato que falta | Recortar o completar sin cambiar el mensaje, y reenviar |
 | Sigue en «Pending» | Esperar 2 minutos más; si no cambia, crear de nuevo para dentro de 2–3 minutos |
