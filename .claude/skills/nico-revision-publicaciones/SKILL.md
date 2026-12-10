@@ -38,8 +38,10 @@ Cada vez que se crea o se cambia una publicación en Metricool (marca NAMU 86932
 
 ## 3. Si algo ha fallado: arreglarlo ya (máximo 10 minutos)
 
-JC autoriza volver a enviar **la misma publicación que ya aprobó** (mismo texto, misma imagen o
-vídeo) sin pedirle permiso otra vez. Orden de arreglos:
+**Autorización general de JC (10 dic 2026):** con Metricool conectado, lo que haga falta para que
+salga una publicación que JC ya aprobó se hace **automáticamente, sin pedirle permiso**, porque
+puede estar durmiendo: reenviarla (mismo texto, misma imagen o vídeo), cambiarla de hora o pasarla
+a otro formato. Orden de arreglos:
 
 | Fallo | Arreglo |
 |---|---|
