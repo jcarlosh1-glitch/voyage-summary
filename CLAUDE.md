@@ -46,6 +46,14 @@ Orden de trabajo para cualquier cambio visual: referencia (Awesome Design o la i
 construir con Taste Skill / Image to Code → revisar con las guías de diseño web → abrir y mirar
 con Playwright antes de darlo por bueno.
 
+## Vídeo de personajes en 3D (pedido por JC el 10 dic 2026)
+
+Del reel https://www.instagram.com/reel/Dgv9Ie9R4bU/. Skill `personaje-3d-a-video` en
+`.claude/skills/`: dibujo del personaje → 3D → escenario y recorrido → estética → vídeo en
+Higgsfield con `happy_wan` usando la vista previa 3D como guía. Es la norma para animar a
+Rico, Namu y demás personajes cuando tengan que moverse por un sitio. Siempre con las reglas
+de créditos de JC: precio antes, una prueba barata y máximo dos intentos por escena.
+
 ## Datos del proyecto
 
 - Netlify publica solo la carpeta `public/` (ver `netlify.toml`); el resto del repositorio no se ve en la web.
