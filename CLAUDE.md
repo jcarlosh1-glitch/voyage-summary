@@ -46,6 +46,14 @@ Orden de trabajo para cualquier cambio visual: referencia (Awesome Design o la i
 construir con Taste Skill / Image to Code → revisar con las guías de diseño web → abrir y mirar
 con Playwright antes de darlo por bueno.
 
+## Vídeo de personajes en 3D (pedido por JC el 10 dic 2026)
+
+Del reel https://www.instagram.com/reel/Dgv9Ie9R4bU/. Skill `personaje-3d-a-video` en
+`.claude/skills/`: dibujo del personaje → 3D → escenario y recorrido → estética → vídeo en
+Higgsfield con `happy_wan` usando la vista previa 3D como guía. Es la norma para animar a
+Rico, Namu y demás personajes cuando tengan que moverse por un sitio. Siempre con las reglas
+de créditos de JC: precio antes, una prueba barata y máximo dos intentos por escena.
+
 ## Datos del proyecto
 
 - Netlify publica solo la carpeta `public/` (ver `netlify.toml`); el resto del repositorio no se ve en la web.
@@ -88,3 +96,19 @@ Lo que no aplique a una app (por ejemplo, pagos en una app sin pagos) se dice y 
 14. Historial: buscar claves filtradas en git; si aparece alguna, anularla y cambiarla
      (eso lo hace JC, con su cuenta).
 15. Al final: probar las protecciones y dar el informe.
+
+### Auditoría a fondo con equipo de agentes (pedida por JC el 8 dic 2026)
+
+Sacada del vídeo https://youtube.com/shorts/tqlIyKwCOXk. Skill `security-audit` (de
+cloudflare/security-audit-skill, MIT) copiada en `.claude/skills/security-audit/`; resumen en
+castellano en `LEEME-JC.md` de esa carpeta. Antes de publicar una app nueva o un cambio grande:
+
+1. Plano de la app con cada puerta de entrada.
+2. Cazadores, cada uno con un tipo de ataque (entrar sin contraseña, ver datos de otro cliente,
+   engañar al chatbot…).
+3. Cada fallo lo revisa un agente nuevo que intenta tumbarlo.
+4. Informe en tres montones: demostrado, falta comprobar, descartado.
+5. Pasarla al menos dos veces (una sola pasada encuentra más o menos la mitad).
+
+Solo código y pruebas locales con datos inventados; nunca atacar la web publicada ni datos reales.
+El informe se guarda fuera del repositorio para que Netlify no lo publique.
