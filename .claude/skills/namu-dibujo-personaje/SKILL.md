@@ -1,150 +1,148 @@
 ---
 name: namu-dibujo-personaje
-description: Reglas fijas de JC para dibujar a Namu, Lula y cualquier escena de NAMU (posts, reels, carruseles, fichas, portadas, escenas para vídeo). Úsala SIEMPRE antes de generar o retocar cualquier imagen de NAMU, en Higgsfield o donde sea, y repasa la lista final antes de enseñar la prueba.
+description: Biblia de personajes de NAMU (Namu, Taro, Antón el profesor y Lula) con medidas, caras, ropa, paletas, estilo y láminas de referencia aprobadas por JC. Úsala SIEMPRE antes de generar, retocar o describir cualquier imagen o vídeo de NAMU (posts, reels, carruseles, fichas, portadas, escenas), en Higgsfield o donde sea, y pasa la lista final antes de enseñar la prueba.
 ---
 
-# Dibujar a Namu: reglas de JC (no negociables)
+# Personajes de NAMU: la referencia fija (aprobada por JC el 11 dic 2026)
 
-## CONCEPTO FINAL (aprobado por JC el 11 dic 2026: «así va a ser a partir de ahora»)
-- Dibujo de referencia del estilo: Higgsfield `3399949f-36b3-48dd-884f-71b4a85e1e59` (Namu abrazando
-  el árbol, versión con un poco más de color hecha a mano: arbol_v7).
-- Lámina de cabezas aprobada: Higgsfield `a3b15476-37c3-4212-b15f-80bbee29765a`.
-- Pasar SIEMPRE estas dos como referencia, junto al boceto original.
-- Láminas de personaje: 10 de Namu (cabeza, expresiones, manos, cuerpo, andar, correr/saltar,
-  reposo, naturaleza, hablar a cámara, con Lula) con notas y paleta.
-- Paleta: piel #FCE4B4, piel sombra #E4B484, mejilla #F6C2A6, túnica clara #FC9C54, túnica #EC6C12,
-  túnica sombra #C0500C, tronco #CCB484, tronco oscuro #845424, musgo #A8A45C, Lula #5D9DAC,
-  lápiz #5A4A40.
+Esto es lo que vale a partir de ahora. Nada de lo que hay aquí se cambia sin preguntar antes a JC
+y enseñarle una prueba en PNG. JC además los dibuja a mano: lo generado tiene que parecerse a un
+boceto suyo, no a un dibujo de ordenador.
 
+Las láminas aprobadas están en `referencias/` (mirarlas antes de dibujar). El dosier completo para
+imprimir es `entregas/NAMU_dosier_personajes.docx` (JC lo guarda en Drive; no está en git).
 
-Las reglas las dio JC entre el 9 y el 11 dic 2026. El 11 dic se quejó porque se habían saltado
-(fondos de acuarela trabajados, caras de manga, poco lápiz). No debe volver a pasar.
+## 1. Medidas (no se tocan)
 
-## 1. Referencia obligatoria
-- Pasar SIEMPRE el boceto original como referencia:
-  - Namu de pie: universonamu.com/assets/d7cfdd4804.png (Higgsfield media `576c6fdc-af1c-473a-8e32-629cc5c61286`).
-  - Namu de perfil: Higgsfield media `0abc4b2e-9036-4266-85ce-ade61ca05576`.
-- No usar como referencia una imagen generada que JC no haya aprobado: arrastra sus fallos.
+| Personaje | Altura | Notas |
+|---|---|---|
+| **Namu** | **5,5 cabezas** | Niño de 5–6 años. Mide el 77 % de Taro: su coronilla llega al hombro de Taro. |
+| **Taro** | **6 cabezas** | Adulto alto y delgado, nunca gordo ni bajo. |
+| **Antón** | **6 cabezas** | Igual de alto que Taro. |
+| **Lula** | largo de la mano de Namu | Libélula. |
 
-## 2. Estilo (el sello de NAMU)
-- Dibujo a mano de libro infantil: lápiz gris suave y fino.
-- Trazos de lápiz sueltos, repetidos y un poco separados del contorno, solo en algunas partes
-  (cabeza, hombro, bajo de la túnica). Nunca una línea que rodee todo el perfil (parece un recortable).
-- Acuarela suelta y transparente, con manchas, grano y papel visible; túnica naranja con manchas
-  como en el boceto; algunas gotitas de acuarela.
-- Nada de manga, anime, acabado liso o «dibujo de IA».
+- «Cabeza» = de la coronilla a la barbilla (en Taro, hasta el final de la barba). Altura = de la
+  coronilla a la planta del pie. Todos sobre la misma línea de suelo.
+- Para que Namu mida 5,5 cabezas y a la vez el 77 % de Taro, la cabeza de Namu es el 84 % de la de Taro.
+- **Medir CADA figura de pie de CADA lámina antes de enseñarla, también las de color.** Las IA
+  fallan siempre: Namu sale de 4–5 cabezas (chibi) o de 6; Taro de 5 o de 6,6; Antón de 6,6.
+  Herramienta: `python3 medir.py regla lamina.png`, leer coronilla/barbilla/planta,
+  `medir.py cabezas …` y, si no da, `medir.py ajustar …` (estira o encoge solo el cuerpo; la cabeza
+  no se toca). Enseñar la prueba con la regla numerada dibujada al lado.
+- Referencia: `referencias/01_alturas_medidas.jpg`.
 
-## 2b. Referencia de estilo que mandó JC (11 dic 2026, Pinterest)
-Acuarela de cuaderno «line and wash», como el apunte del camarero de Prakash Thombre que mandó JC:
-- Líneas finas, rápidas y sueltas que se cruzan, se repiten y se salen de la forma; algunos
-  contornos quedan abiertos.
-- La acuarela NO rellena todo: manchas transparentes que no llegan a la línea, mucho papel blanco
-  dentro y alrededor de la figura, algún borde seco marcado, gotas y salpicaduras pequeñas.
-- Solo algunos toques oscuros. Nada de relleno liso.
-Se toma la técnica, nunca la obra ni el estilo personal de otro artista.
+## 2. Cara (igual para todos)
 
-## 3. Fondo: solo dos opciones
-1. Papel blanco con el objeto suelto (por ejemplo, un árbol a lápiz y acuarela ligera), o
-2. Las láminas de mandala del libro: línea suave, teñida con la paleta (~38 %), solo sobre el papel,
-   nunca encima de los personajes.
-- Prohibido: paisajes de acuarela trabajados, montañas, cielos, habitaciones o aulas pintadas enteras.
+- **Ojos SIEMPRE CERRADOS**, también para «curioso» o «sorprendido». Forma exacta, copiada del libro
+  (`referencias/08_ojos_del_libro_ampliados.jpg` y `07_namu_expresiones_ojos.jpg`): cada ojo es una
+  media luna corta y oscura, **arriba casi plana y con la panza suave hacia abajo**, más gruesa en el
+  centro y con las puntas finas. **Prohibido** el arco de sonrisa de anime (forma de «n» o arcoíris),
+  las pestañas, los brillos y los ojos abiertos. JC se quejó dos veces: ampliar los ojos y
+  compararlos con el libro antes de enseñar nada.
+- Cejas pequeñas y finas, nariz mínima («solo un pico»), sonrisa pequeña, colorete muy leve.
+- Cara siempre tranquila o sonriente: sin ceños, lágrimas ni bocas muy abiertas. Las emociones
+  difíciles las cuenta el texto. La expresión la dan la boca, las cejas y las manos.
 
-## 4. Cara y cuerpo de Namu
-- Niño monje calvo, orejas grandes, túnica naranja como en el boceto.
-- Complexión de niño de unos 7 años, como el boceto: mejillas llenas, hombros redondeados, brazos
-  cortos, túnica ancha abajo. NO delgado ni de brazos largos (JC, 11 dic 2026: «está muy delgado»).
-- Nariz mínima, «solo como un pico». Las IA la hacen grande y redonda: pedirla mínima y revisarla.
-- Ojos SIEMPRE CERRADOS, dos rayitas curvas, como en el libro (JC, 11 dic 2026: «no le pongas cara de
-  cómic japonés»). Nunca ojos abiertos, brillantes ni de manga, tampoco para «curioso» o «sorprendido».
-  Forma exacta (JC 11 dic 2026: «los ojos van al revés… fíjate en los detalles»): copiar el libro
-  (media b9268817). Cada ojo es una media luna corta y oscura, arriba casi plana y con la panza suave
-  hacia ABAJO, más gruesa en el centro y puntas finas. PROHIBIDO el arco de sonrisa de anime (forma de
-  «n» o arcoíris) y las pestañas. Ampliar los ojos y compararlos con el libro antes de enseñar nada.
-  Ejemplo bueno: expresiones del dosier (job a0de6266); ejemplo malo: job 8324e11b.
-- Cara SIEMPRE tranquila o sonriente: sin ceños, lágrimas ni nubes de tormenta. Las emociones
-  difíciles se cuentan con el texto, no con la cara.
-- Boca: sonrisa pequeña. Sin bocas muy abiertas de dibujo animado.
+## 3. Fichas
 
-## 5. Poses y variedad
-- No repetir al Namu sentado meditando ni el mismo Namu de pie con el palo: buscar poses nuevas.
-- Si Namu camina, Lula va con él (pequeña, como en «Conoce a Namu»).
-- Logo y mandalas nunca encima ni pegados a la cabeza de un personaje.
+### Namu
+- Niño monje calvo de 5–6 años. Cabeza algo estrecha, orejas pequeñas. Ni delgado ni gordito.
+- Túnica naranja cruzada sobre un hombro hasta los tobillos, descalzo, bastón de madera.
+- Invierno: gorro fino de punto pegado a la cabeza (sin pompón grande, que agranda la cabeza),
+  chaqueta acolchada sencilla sobre la túnica, bufanda, mochila pequeña, sandalias con calcetín.
+  Poco detalle. JC la quiere en blanco y negro (`09_namu_invierno.jpg`).
+- **Modelo fijo: Higgsfield media `2e83b2d0-c94e-4187-8daf-7b07a269a52e`** (`03_namu_modelo_fijo.jpg`).
+  JC: «no vuelvas a cambiar la forma ni la altura». Dibujo del libro: media
+  `b9268817-812c-4418-acc4-dd33025649ef`.
+- Láminas: paso a paso (04), poses a lápiz (05), cabeza en todas las vistas (06), expresiones (07).
 
-## 6. Créditos y pruebas
-- Dar el precio antes. Primero UNA prueba barata y enseñarla en PNG; nunca un lote sin que JC haya
-  aprobado la primera. Máximo dos intentos por escena.
-- Si la prueba casi vale, retocar solo el detalle (a mano si se puede), sin rehacerla entera.
+### Taro, el maestro
+- Adulto tranquilo de unos 50 años, alto y delgado. Calvo, barba gris corta.
+- Kimono gris azulado **oscuro** con obi, descalzo; a veces bastón. Sin collar de cuentas.
+- Referencia de JC: Higgsfield media `ccf37270-7bfe-444e-87fd-7f945453d3fc`. Lámina: `10_taro_poses_lapiz.jpg`.
 
-## Lista antes de enseñar la prueba (marcar todo)
-- [ ] Se ha pasado el boceto original como referencia
-- [ ] Fondo blanco o mandala del libro, sin paisaje pintado
-- [ ] Trazos de lápiz sueltos en algunas partes, sin contorno entero
-- [ ] Acuarela suelta y transparente, no lisa ni digital, sin rellenar todo: bordes con papel blanco
-- [ ] Nariz mínima, ojos sencillos, cara tranquila o sonriente, nada manga
-- [ ] Pose nueva, sin el palo si no hace falta; Lula si camina
-- [ ] Espacio libre para el texto; logo lejos de la cabeza
-Si algo falla, no se envía: se corrige o se dice a JC qué falla.
+### Antón, el profesor
+- Profesor de escuela de 45–50 años, amable. «Antón» en castellano; «Anton» en inglés y catalán.
+- Pelo castaño corto con gris en las sienes, bigote castaño, sin barba.
+- Ropa normal: rebeca ocre de punto, camisa crema, pantalón gris azulado, zapatos marrones, libro
+  bajo el brazo.
+- Modelo: Higgsfield job `cb05b900-32f0-49fe-973d-9aafb67cf402` (sale de 6,6 cabezas: ajustar a 6).
+  Láminas: `12_anton_color.jpg`, `13_anton_lapiz.jpg`.
 
-## 7. Proporciones (libro)
-- Namu mide 5,5 cabezas de alto (decisión de JC 11 dic 2026; el boceto del libro da unas 5). No hacerlo «chibi».
-  **MODELO FIJO APROBADO por JC (11 dic 2026): media Higgsfield `2e83b2d0-c94e-4187-8daf-7b07a269a52e`
-  (generado `9fdeb5db`, estirado a mano). MIDE 5,5 CABEZAS (coronilla a barbilla x 5,5 = coronilla a planta),
-  cabeza algo estrecha, lápiz suelto con dobles líneas en algunas zonas. JC: «no vuelvas a cambiar la forma
-  ni la altura». Medir CADA figura de cada lámina antes de enseñarla; si no da 5,5 cabezas, corregir o repetir.**
-  Modelo anterior (5 cabezas, ya superado): `437b1d19-5f24-4758-9960-804b8173e4f0`.
-  Es el Namu del libro (de pie, mano en la barbilla, bastón) con el acabado de la lámina 1: trazo de
-  lápiz fino y acuarela con manchas. Niño de 5 años, ni delgado ni gordito.
-  Toda lámina o escena de cuerpo entero se hace con el modelo fijo de referencia (y la del libro,
-  media `b9268817-812c-4418-acc4-dd33025649ef`). Las láminas `0fe1df43` y `93e2b3ec` quedan RECHAZADAS
-  (demasiado delgado / demasiado gordo).
-  Antes de cambiar nada del personaje (cuerpo, ropa, cara), consultar a JC y enseñar prueba.
-- **Medidas aprobadas por JC (11 dic 2026, ficha a lápiz «ficha_medidas»)**: Namu 5 cabezas (ahora 5,5, ver arriba); Taro unas
-  6 cabezas suyas; Namu ≈ 70 % de la altura de Taro: su cabeza llega al pecho de Taro, casi al hombro
-  (ya NO a la cintura u obi: eso era antes y quedaba muy pequeño). Lula: libélula del largo de la mano
-  de Namu. Todos sobre la misma línea de suelo. Ficha base: Higgsfield `06dc4f25-7520-407e-854f-da8cf2638b65`
-  (Namu estirado a mano a 5 cabezas).
-  Lámina de Taro en el estilo final: Higgsfield `6764f3f1-0d3d-487a-a2f0-44bf374a2511` (sacaba a Taro
-  chibi). Usar mejor la lámina de JC `ccf37270-7bfe-444e-87fd-7f945453d3fc` (11 dic 2026). Taro mide
-  6 cabezas y Namu el 77 % de Taro: su cabeza llega al hombro de Taro.
-- Ropa de invierno (11 dic 2026): Namu con gorro verde de punto, chaqueta teja, bufanda, mochila y
-  sandalias (job fa924218; a lápiz aa9cd22d). Taro con gorro gris, bufanda, chaqueta acolchada y
-  mochila (job a8a0d2d0).
-- Dosier en Word (11 dic 2026): `entregas/NAMU_dosier_personajes.docx` (no se sube a git, pesa 21 MB).
-- **Lula es una LIBÉLULA**, no un pájaro: cabeza verde salvia con carita sonriente, antenas, alas
-  crema transparentes y cola azul gris por segmentos. Referencia: universonamu.com/assets/988949fa5b.png
-  (Higgsfield media `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`). Pequeña, del tamaño de la mano de Namu.
+### Lula
+- **Libélula**, no pájaro: cabeza verde salvia con carita sonriente y antenas, alas crema
+  transparentes, cola azul gris por segmentos. Del largo de la mano de Namu.
+- Si Namu camina, Lula va con él. Referencia: `14_lula.jpg` y Higgsfield media
+  `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`.
 
-## 8. Dibujar a mano (JC dibuja en iPad y en papel)
-### Procreate (iPad)
-- Boceto: «HB Pencil» al 30 %. Línea: «6B Pencil», 3–5 %, trazos repetidos y abiertos.
-- Acuarela: «Salamanca» o «Styx» (carpeta Pintura) al 40–60 %, capa en Multiplicar DEBAJO de la línea.
-- Gotas: «Splatter» o un redondo pequeño. Paleta: archivo `NAMU_paleta.swatches` (15 colores).
-- Capas: Guía (lámina al 20 %) → Boceto → Línea → Color → Sombra → Gotas. Exportar PNG.
-### Acuarela de verdad
-- Piel: amarillo de Nápoles + punta de siena tostada; sombra: siena tostada aguada; mejillas: rosa aguado.
-- Túnica: naranja pirrol o de cadmio; sombra: + siena tostada.
-- Tronco/tierra: ocre amarillo + sombra natural; oscuro: sombra tostada. Musgo: verde vejiga + ocre.
-- Lula/mandala: azul cerúleo + punta de gris de Payne. Kimono de Taro: gris de Payne + ultramar.
-- Línea: lápiz 2B o rotulador sepia 0,05 resistente al agua.
-- Papel 300 g grano fino (cold press), mejor algodón. Pinceles: redondo n.º 8 (manchas), redondo n.º 4
-  (cara y detalles), liner fino (bambú, hierba), cepillo de dientes (gotas).
-- Proceso: boceto HB → línea 2B → primera mancha muy aguada sin llegar al borde → secar → sombras →
-  cara al final → gotas → foto o escáner.
+## 4. Estilo: boceto de cuaderno, no dibujo de ordenador
 
-## Antón, el profesor (aprobado por JC el 11 dic 2026)
+- Lápiz gris suave. Líneas sueltas, repetidas, con **doble línea** en algunas zonas, líneas de
+  construcción a la vista y rayado dentro de la ropa. Nunca un contorno limpio que rodee toda la
+  figura (parece un recortable).
+- Color: acuarela suave y rebajada, que no llega a la línea y deja papel blanco. Poco detalle.
+- JC rechazó las láminas de color «hechas con ordenador» (parecían dibujos animados japoneses).
+  **Referencia buena de color: `11_taro_y_namu_estilo_color.jpg`** (job
+  `574c376a-79ac-4b4c-89e4-11e88856e337`). Después de generar, rebajar el color a mano (≈ 0,82).
+- Nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
+- En el prompt: «hand-drawn sketchbook, loose graphite pencil, double overlapping outlines, hatching,
+  pale washed-out watercolour, pure white paper background, not digital, not anime, not chibi», la
+  altura en cabezas de cada personaje y la regla de los ojos. Pasar siempre como referencia el modelo
+  fijo de Namu y la lámina de estilo.
 
-- Profesor de escuela, hombre de 45–50 años, amable. Nombre: **Antón** (en inglés y catalán «Anton»).
-- 6 cabezas, alto y delgado, igual que Taro. La imagen sale más alta (6,6): medir y ajustar siempre.
-- Pelo castaño corto con gris en las sienes, bigote castaño, sin barba. Ojos cerrados como Namu.
-- Rebeca ocre de punto, camisa crema, pantalón gris azulado, zapatos marrones, libro bajo el brazo.
-- Modelo de referencia: Higgsfield job `cb05b900-32f0-49fe-973d-9aafb67cf402`.
+## 5. Paleta (`referencias/02_paletas.jpg`; Procreate: `NAMU_paleta.swatches`)
 
-## Estilo y medidas de las láminas de color (JC, 11 dic 2026)
+- Namu: piel #FCE4B4, sombra #E4B484, mejilla #F6C2A6, túnica clara #FC9C54, túnica #EC6C12,
+  túnica sombra #C0500C, bastón #A86B3C, lápiz #5A4A40.
+- Taro: kimono #6D7382, sombra #565B69, obi #727580, piel #FBD2AA, mejillas #F7B27F, barba #BDB5AC.
+- Antón: rebeca #D9B36A, camisa #F3E9D2, pantalón #9EA3AD, zapatos #8A6A55, pelo y bigote #8B6B55,
+  piel #FBD9BC.
+- Lula: cabeza #9DB38A, alas #F3ECD8, cola #5D9DAC, cola oscura #3F6F7C.
+- Fondos: tronco #CCB484, tronco oscuro #845424, musgo #A8A45C, piedra #B8B2A6, pizarra #7E8590,
+  madera #A86B3C, flor #EC6C12.
 
-- JC rechazó las láminas de color «de ordenador» (invierno fa924218, Taro e3728104 y a8a0d2d0, Lula
-  f4dedcb3): parecían dibujos animados japoneses y sin trazo. Tienen que ser tipo boceto: lápiz suave
-  con doble línea y rayado, color rebajado, poco detalle.
-- Referencia de estilo buena: Taro y Namu con libros, job `574c376a-79ac-4b4c-89e4-11e88856e337`
-  (kimono de Taro más oscuro que en esa imagen).
-- TODAS las láminas se miden con regla antes de enseñarlas, también las de color: Namu 5,5 cabezas,
-  Taro 6, Namu = 77 % de Taro. Una lámina cada vez, con el visto bueno de JC antes de la siguiente.
+## 6. Fondo: solo dos opciones
+
+1. Papel blanco con el objeto suelto (un árbol, piedras, banderas de oración…), o
+2. Las láminas de mandala del libro: línea suave teñida con la paleta (~38 %), solo sobre el papel.
+- Prohibido: paisajes pintados enteros, montañas, cielos, aulas. Logo y mandalas nunca encima ni
+  pegados a la cabeza de un personaje. Dejar sitio libre para el texto.
+
+## 7. Cómo se trabaja con JC
+
+- Una prueba en PNG antes de aplicar nada; **una lámina cada vez**, y la siguiente solo con su sí.
+- Si la prueba casi vale, se corrige solo el detalle que pide, sobre la misma imagen.
+- Higgsfield: decir el precio antes, una prueba barata, máximo dos intentos por escena (salvo que JC
+  diga otra cosa ese día).
+- No repetir siempre a Namu meditando o de pie con el bastón: buscar poses nuevas.
+- Se toma la técnica de las referencias que mande JC, nunca la obra ni el estilo de otro artista.
+
+## 8. Lista antes de enseñar cualquier prueba
+
+- [ ] He mirado `referencias/` y he pasado el modelo fijo y la lámina de estilo
+- [ ] Cada figura de pie medida: Namu 5,5 · Taro 6 · Antón 6 · Namu al hombro de Taro
+- [ ] Ojos ampliados y comparados con el libro: cerrados, panza hacia abajo, sin anime
+- [ ] Se ven los trazos de lápiz y la doble línea; color suave; poco detalle
+- [ ] Taro delgado y con el kimono oscuro; Namu ni delgado ni gordito
+- [ ] Fondo blanco o mandala; sitio para el texto; logo lejos de la cabeza
+- [ ] Lula si Namu camina
+Si algo falla, no se envía: se corrige o se le dice a JC qué falla.
+
+## 9. Para dibujar a mano (JC, iPad y papel)
+
+**Procreate:** boceto «HB Pencil» al 30 %; línea «6B Pencil» 3–5 %, trazos repetidos y abiertos;
+acuarela «Salamanca» o «Styx» al 40–60 % en capa Multiplicar debajo de la línea; gotas con
+«Splatter». Capas: Guía (lámina al 20 %) → Boceto → Línea → Color → Sombra → Gotas.
+
+**Acuarela de verdad:** piel amarillo de Nápoles + punta de siena tostada; túnica naranja pirrol o
+cadmio (sombra + siena tostada); kimono de Taro gris de Payne + ultramar; Lula azul cerúleo + gris
+de Payne; tronco ocre + sombra natural; musgo verde vejiga + ocre. Línea con lápiz 2B o rotulador
+sepia 0,05 resistente al agua. Papel 300 g grano fino. Pinceles redondos n.º 8 y n.º 4, liner fino.
+Proceso: boceto HB → línea 2B → primera mancha muy aguada sin llegar al borde → secar → sombras →
+cara al final → gotas.
+
+## 10. Lo que ya se rechazó (no usar de referencia)
+
+Namu de 5 cabezas `437b1d19`; láminas `0fe1df43` (delgado) y `93e2b3ec` (gordo); Taro chibi
+`6764f3f1`; color «de ordenador»: invierno `fa924218`, Taro `e3728104` y `a8a0d2d0`, Lula `f4dedcb3`;
+expresiones con ojos de anime `8324e11b`.
