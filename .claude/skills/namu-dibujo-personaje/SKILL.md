@@ -5,6 +5,18 @@ description: Reglas fijas de JC para dibujar a Namu, Lula y cualquier escena de 
 
 # Dibujar a Namu: reglas de JC (no negociables)
 
+## CONCEPTO FINAL (aprobado por JC el 11 dic 2026: «así va a ser a partir de ahora»)
+- Dibujo de referencia del estilo: Higgsfield `3399949f-36b3-48dd-884f-71b4a85e1e59` (Namu abrazando
+  el árbol, versión con un poco más de color hecha a mano: arbol_v7).
+- Lámina de cabezas aprobada: Higgsfield `a3b15476-37c3-4212-b15f-80bbee29765a`.
+- Pasar SIEMPRE estas dos como referencia, junto al boceto original.
+- Láminas de personaje: 10 de Namu (cabeza, expresiones, manos, cuerpo, andar, correr/saltar,
+  reposo, naturaleza, hablar a cámara, con Lula) con notas y paleta.
+- Paleta: piel #FCE4B4, piel sombra #E4B484, mejilla #F6C2A6, túnica clara #FC9C54, túnica #EC6C12,
+  túnica sombra #C0500C, tronco #CCB484, tronco oscuro #845424, musgo #A8A45C, Lula #5D9DAC,
+  lápiz #5A4A40.
+
+
 Las reglas las dio JC entre el 9 y el 11 dic 2026. El 11 dic se quejó porque se habían saltado
 (fondos de acuarela trabajados, caras de manga, poco lápiz). No debe volver a pasar.
 
