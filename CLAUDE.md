@@ -94,3 +94,10 @@ Lo que no aplique a una app (por ejemplo, pagos en una app sin pagos) se dice y 
 - Rico lleva **siempre** el pin de la bandera de Filipinas en el polo, más pequeño que su placa «RICO».
   Ver la skill `rico-personaje` (`.claude/skills/rico-personaje/`) antes de crear cualquier imagen, vídeo o página con Rico.
 - En invitaciones no se pone la fecha exacta del lanzamiento: «Coming soon» o «Coming this December».
+
+## Reglas de trabajo con JC (pedidas por JC el 11 dic 2026)
+
+- Una pregunta, una respuesta: respuestas escuetas.
+- Nada se aprueba, publica, programa ni mueve hasta que JC lo diga.
+- Un PNG de prueba cada vez que haya algo de diseño, antes de aplicarlo.
+- Ver la skill `reglas-de-trabajo-jc` (`.claude/skills/reglas-de-trabajo-jc/`).
