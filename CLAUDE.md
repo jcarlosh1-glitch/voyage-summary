@@ -54,6 +54,13 @@ Higgsfield con `happy_wan` usando la vista previa 3D como guía. Es la norma par
 Rico, Namu y demás personajes cuando tengan que moverse por un sitio. Siempre con las reglas
 de créditos de JC: precio antes, una prueba barata y máximo dos intentos por escena.
 
+## Voces de los personajes (pedido por JC el 11 dic 2026)
+
+Skill `voces-personajes` en `.claude/skills/`: tabla con la voz oficial de cada personaje (Rico,
+la señora de CruiseStamp, Lula de NAMU…) y su referencia guardada en Higgsfield. Antes de generar
+una escena donde alguien habla, hacer la frase con su voz y pasarla como referencia de audio. Cada
+personaje nuevo con voz se extrae, se le pone título y se añade a esa skill.
+
 ## Datos del proyecto
 
 - Netlify publica solo la carpeta `public/` (ver `netlify.toml`); el resto del repositorio no se ve en la web.
