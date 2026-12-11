@@ -130,3 +130,21 @@ Si algo falla, no se envía: se corrige o se dice a JC qué falla.
   (cara y detalles), liner fino (bambú, hierba), cepillo de dientes (gotas).
 - Proceso: boceto HB → línea 2B → primera mancha muy aguada sin llegar al borde → secar → sombras →
   cara al final → gotas → foto o escáner.
+
+## Antón, el profesor (aprobado por JC el 11 dic 2026)
+
+- Profesor de escuela, hombre de 45–50 años, amable. Nombre: **Antón** (en inglés y catalán «Anton»).
+- 6 cabezas, alto y delgado, igual que Taro. La imagen sale más alta (6,6): medir y ajustar siempre.
+- Pelo castaño corto con gris en las sienes, bigote castaño, sin barba. Ojos cerrados como Namu.
+- Rebeca ocre de punto, camisa crema, pantalón gris azulado, zapatos marrones, libro bajo el brazo.
+- Modelo de referencia: Higgsfield job `cb05b900-32f0-49fe-973d-9aafb67cf402`.
+
+## Estilo y medidas de las láminas de color (JC, 11 dic 2026)
+
+- JC rechazó las láminas de color «de ordenador» (invierno fa924218, Taro e3728104 y a8a0d2d0, Lula
+  f4dedcb3): parecían dibujos animados japoneses y sin trazo. Tienen que ser tipo boceto: lápiz suave
+  con doble línea y rayado, color rebajado, poco detalle.
+- Referencia de estilo buena: Taro y Namu con libros, job `574c376a-79ac-4b4c-89e4-11e88856e337`
+  (kimono de Taro más oscuro que en esa imagen).
+- TODAS las láminas se miden con regla antes de enseñarlas, también las de color: Namu 5,5 cabezas,
+  Taro 6, Namu = 77 % de Taro. Una lámina cada vez, con el visto bueno de JC antes de la siguiente.
