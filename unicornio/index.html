@@ -99,7 +99,7 @@ label.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
   <div class="wrap">
     <select id="fCity" aria-label="Ciudad"><option value="">Todas las ciudades</option></select>
     <select id="fWk" aria-label="Fin de semana"><option value="">Todos los fines de semana</option></select>
-    <label class="chk">Hasta <input type="number" id="fMax" min="50" step="10" value="250" aria-label="Precio máximo por 2 noches"> € / 2 noches</label>
+    <label class="chk">Hasta <input type="number" id="fMax" min="50" step="10" value="300" aria-label="Precio máximo por 2 noches"> € / 2 noches</label>
     <label class="chk"><input type="checkbox" id="fUni"> Solo unicornios</label>
     <label class="chk"><input type="checkbox" id="fApt" checked> Ocultar apartamentos</label>
     <label class="chk"><input type="checkbox" id="fAir"> Aeropuerto ≤ 40 min</label>
@@ -153,7 +153,7 @@ const links=d=>{const q=encodeURIComponent(d.n+', '+d.c);return [
  ['Booking',`https://www.booking.com/searchresults.es.html?ss=${q}&checkin=${d.ci}&checkout=${d.co}&group_adults=2&no_rooms=1`],
  ['Google',`https://www.google.com/travel/search?q=${q}`]]};
 let D=null;
-const KEY='unicornio-filtros';
+const KEY='unicornio-filtros-v2';
 function save(){try{localStorage.setItem(KEY,JSON.stringify({c:$('fCity').value,w:$('fWk').value,m:$('fMax').value,u:$('fUni').checked,a:$('fApt').checked,r:$('fAir').checked,i:$('fInc').checked}))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;$('fCity').value=s.c;$('fWk').value=s.w;$('fMax').value=s.m;$('fUni').checked=s.u;$('fApt').checked=s.a;$('fAir').checked=s.r;$('fInc').checked=!!s.i}catch(e){}}
 function card(d){
