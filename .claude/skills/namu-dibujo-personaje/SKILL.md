@@ -22,6 +22,15 @@ Las reglas las dio JC entre el 9 y el 11 dic 2026. El 11 dic se quejó porque se
   como en el boceto; algunas gotitas de acuarela.
 - Nada de manga, anime, acabado liso o «dibujo de IA».
 
+## 2b. Referencia de estilo que mandó JC (11 dic 2026, Pinterest)
+Acuarela de cuaderno «line and wash», como el apunte del camarero de Prakash Thombre que mandó JC:
+- Líneas finas, rápidas y sueltas que se cruzan, se repiten y se salen de la forma; algunos
+  contornos quedan abiertos.
+- La acuarela NO rellena todo: manchas transparentes que no llegan a la línea, mucho papel blanco
+  dentro y alrededor de la figura, algún borde seco marcado, gotas y salpicaduras pequeñas.
+- Solo algunos toques oscuros. Nada de relleno liso.
+Se toma la técnica, nunca la obra ni el estilo personal de otro artista.
+
 ## 3. Fondo: solo dos opciones
 1. Papel blanco con el objeto suelto (por ejemplo, un árbol a lápiz y acuarela ligera), o
 2. Las láminas de mandala del libro: línea suave, teñida con la paleta (~38 %), solo sobre el papel,
@@ -50,7 +59,7 @@ Las reglas las dio JC entre el 9 y el 11 dic 2026. El 11 dic se quejó porque se
 - [ ] Se ha pasado el boceto original como referencia
 - [ ] Fondo blanco o mandala del libro, sin paisaje pintado
 - [ ] Trazos de lápiz sueltos en algunas partes, sin contorno entero
-- [ ] Acuarela suelta y transparente, no lisa ni digital
+- [ ] Acuarela suelta y transparente, no lisa ni digital, sin rellenar todo: bordes con papel blanco
 - [ ] Nariz mínima, ojos sencillos, cara tranquila o sonriente, nada manga
 - [ ] Pose nueva, sin el palo si no hace falta; Lula si camina
 - [ ] Espacio libre para el texto; logo lejos de la cabeza
