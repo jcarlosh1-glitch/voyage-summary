@@ -51,8 +51,11 @@ Se toma la técnica, nunca la obra ni el estilo personal de otro artista.
 
 ## 4. Cara y cuerpo de Namu
 - Niño monje calvo, orejas grandes, túnica naranja como en el boceto.
+- Complexión de niño de unos 7 años, como el boceto: mejillas llenas, hombros redondeados, brazos
+  cortos, túnica ancha abajo. NO delgado ni de brazos largos (JC, 11 dic 2026: «está muy delgado»).
 - Nariz mínima, «solo como un pico». Las IA la hacen grande y redonda: pedirla mínima y revisarla.
-- Ojos sencillos: cerrados con dos rayitas curvas o puntos pequeños. Nada de ojos de manga.
+- Ojos SIEMPRE CERRADOS, dos rayitas curvas, como en el libro (JC, 11 dic 2026: «no le pongas cara de
+  cómic japonés»). Nunca ojos abiertos, brillantes ni de manga, tampoco para «curioso» o «sorprendido».
 - Cara SIEMPRE tranquila o sonriente: sin ceños, lágrimas ni nubes de tormenta. Las emociones
   difíciles se cuentan con el texto, no con la cara.
 - Boca: sonrisa pequeña. Sin bocas muy abiertas de dibujo animado.
