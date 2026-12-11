@@ -124,3 +124,8 @@ El informe se guarda fuera del repositorio para que Netlify no lo publique.
    un repaso rápido de lo último que funciona online (mejores webs y cuentas del nicho, y sus
    tácticas). Después, ideas ordenadas por lo que más vende o más se ve, con la fuente. Si la idea
    de JC no es la que mejor funciona, decírselo.
+
+## Dibujo de Namu (11 dic 2026)
+
+Antes de generar o retocar cualquier imagen de NAMU, usar la skill `namu-dibujo-personaje`
+(`.claude/skills/namu-dibujo-personaje/`) y pasar su lista final antes de enseñar la prueba.
