@@ -76,3 +76,29 @@ Se toma la técnica, nunca la obra ni el estilo personal de otro artista.
 - [ ] Pose nueva, sin el palo si no hace falta; Lula si camina
 - [ ] Espacio libre para el texto; logo lejos de la cabeza
 Si algo falla, no se envía: se corrige o se dice a JC qué falla.
+
+## 7. Proporciones (libro)
+- Namu mide unas 5 cabezas de alto (medido en el boceto original del libro). No hacerlo «chibi» de 4.
+  Lámina de proporciones aprobada: Higgsfield `0fe1df43-43e9-413d-8b18-cd07df4bdd55`.
+- Taro: alto y delgado; Namu le llega con la cabeza a la cintura u obi (ver memoria del maestro).
+  Lámina de Taro en el estilo final: Higgsfield `6764f3f1-0d3d-487a-a2f0-44bf374a2511`.
+- **Lula es una LIBÉLULA**, no un pájaro: cabeza verde salvia con carita sonriente, antenas, alas
+  crema transparentes y cola azul gris por segmentos. Referencia: universonamu.com/assets/988949fa5b.png
+  (Higgsfield media `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`). Pequeña, del tamaño de la mano de Namu.
+
+## 8. Dibujar a mano (JC dibuja en iPad y en papel)
+### Procreate (iPad)
+- Boceto: «HB Pencil» al 30 %. Línea: «6B Pencil», 3–5 %, trazos repetidos y abiertos.
+- Acuarela: «Salamanca» o «Styx» (carpeta Pintura) al 40–60 %, capa en Multiplicar DEBAJO de la línea.
+- Gotas: «Splatter» o un redondo pequeño. Paleta: archivo `NAMU_paleta.swatches` (15 colores).
+- Capas: Guía (lámina al 20 %) → Boceto → Línea → Color → Sombra → Gotas. Exportar PNG.
+### Acuarela de verdad
+- Piel: amarillo de Nápoles + punta de siena tostada; sombra: siena tostada aguada; mejillas: rosa aguado.
+- Túnica: naranja pirrol o de cadmio; sombra: + siena tostada.
+- Tronco/tierra: ocre amarillo + sombra natural; oscuro: sombra tostada. Musgo: verde vejiga + ocre.
+- Lula/mandala: azul cerúleo + punta de gris de Payne. Kimono de Taro: gris de Payne + ultramar.
+- Línea: lápiz 2B o rotulador sepia 0,05 resistente al agua.
+- Papel 300 g grano fino (cold press), mejor algodón. Pinceles: redondo n.º 8 (manchas), redondo n.º 4
+  (cara y detalles), liner fino (bambú, hierba), cepillo de dientes (gotas).
+- Proceso: boceto HB → línea 2B → primera mancha muy aguada sin llegar al borde → secar → sombras →
+  cara al final → gotas → foto o escáner.
