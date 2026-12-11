@@ -80,7 +80,11 @@ Si algo falla, no se envía: se corrige o se dice a JC qué falla.
 ## 7. Proporciones (libro)
 - Namu mide unas 5 cabezas de alto (medido en el boceto original del libro). No hacerlo «chibi» de 4.
   Lámina de proporciones aprobada: Higgsfield `0fe1df43-43e9-413d-8b18-cd07df4bdd55`.
-- Taro: alto y delgado; Namu le llega con la cabeza a la cintura u obi (ver memoria del maestro).
+- **Medidas aprobadas por JC (11 dic 2026, ficha a lápiz «ficha_medidas»)**: Namu 5 cabezas; Taro unas
+  6 cabezas suyas; Namu ≈ 70 % de la altura de Taro: su cabeza llega al pecho de Taro, casi al hombro
+  (ya NO a la cintura u obi: eso era antes y quedaba muy pequeño). Lula: libélula del largo de la mano
+  de Namu. Todos sobre la misma línea de suelo. Ficha base: Higgsfield `06dc4f25-7520-407e-854f-da8cf2638b65`
+  (Namu estirado a mano a 5 cabezas).
   Lámina de Taro en el estilo final: Higgsfield `6764f3f1-0d3d-487a-a2f0-44bf374a2511`.
 - **Lula es una LIBÉLULA**, no un pájaro: cabeza verde salvia con carita sonriente, antenas, alas
   crema transparentes y cola azul gris por segmentos. Referencia: universonamu.com/assets/988949fa5b.png
