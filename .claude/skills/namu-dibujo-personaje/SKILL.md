@@ -56,6 +56,11 @@ Se toma la técnica, nunca la obra ni el estilo personal de otro artista.
 - Nariz mínima, «solo como un pico». Las IA la hacen grande y redonda: pedirla mínima y revisarla.
 - Ojos SIEMPRE CERRADOS, dos rayitas curvas, como en el libro (JC, 11 dic 2026: «no le pongas cara de
   cómic japonés»). Nunca ojos abiertos, brillantes ni de manga, tampoco para «curioso» o «sorprendido».
+  Forma exacta (JC 11 dic 2026: «los ojos van al revés… fíjate en los detalles»): copiar el libro
+  (media b9268817). Cada ojo es una media luna corta y oscura, arriba casi plana y con la panza suave
+  hacia ABAJO, más gruesa en el centro y puntas finas. PROHIBIDO el arco de sonrisa de anime (forma de
+  «n» o arcoíris) y las pestañas. Ampliar los ojos y compararlos con el libro antes de enseñar nada.
+  Ejemplo bueno: expresiones del dosier (job a0de6266); ejemplo malo: job 8324e11b.
 - Cara SIEMPRE tranquila o sonriente: sin ceños, lágrimas ni nubes de tormenta. Las emociones
   difíciles se cuentan con el texto, no con la cara.
 - Boca: sonrisa pequeña. Sin bocas muy abiertas de dibujo animado.
@@ -98,7 +103,13 @@ Si algo falla, no se envía: se corrige o se dice a JC qué falla.
   (ya NO a la cintura u obi: eso era antes y quedaba muy pequeño). Lula: libélula del largo de la mano
   de Namu. Todos sobre la misma línea de suelo. Ficha base: Higgsfield `06dc4f25-7520-407e-854f-da8cf2638b65`
   (Namu estirado a mano a 5 cabezas).
-  Lámina de Taro en el estilo final: Higgsfield `6764f3f1-0d3d-487a-a2f0-44bf374a2511`.
+  Lámina de Taro en el estilo final: Higgsfield `6764f3f1-0d3d-487a-a2f0-44bf374a2511` (sacaba a Taro
+  chibi). Usar mejor la lámina de JC `ccf37270-7bfe-444e-87fd-7f945453d3fc` (11 dic 2026). Taro mide
+  6 cabezas y Namu el 77 % de Taro: su cabeza llega al hombro de Taro.
+- Ropa de invierno (11 dic 2026): Namu con gorro verde de punto, chaqueta teja, bufanda, mochila y
+  sandalias (job fa924218; a lápiz aa9cd22d). Taro con gorro gris, bufanda, chaqueta acolchada y
+  mochila (job a8a0d2d0).
+- Dosier en Word (11 dic 2026): `entregas/NAMU_dosier_personajes.docx` (no se sube a git, pesa 21 MB).
 - **Lula es una LIBÉLULA**, no un pájaro: cabeza verde salvia con carita sonriente, antenas, alas
   crema transparentes y cola azul gris por segmentos. Referencia: universonamu.com/assets/988949fa5b.png
   (Higgsfield media `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`). Pequeña, del tamaño de la mano de Namu.
