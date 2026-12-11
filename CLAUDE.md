@@ -120,3 +120,7 @@ El informe se guarda fuera del repositorio para que Netlify no lo publique.
 2. **Prueba en PNG antes de aplicar nada.** En todos los proyectos (NAMU, Rico, CruiseStamp,
    CafeStamp…), cualquier diseño se le enseña primero como PNG. No se sube, programa ni cambia
    nada hasta que JC lo vea y diga que sí.
+3. **Marketing: mirar el mercado antes de contestar.** Ante cualquier encargo de marketing, primero
+   un repaso rápido de lo último que funciona online (mejores webs y cuentas del nicho, y sus
+   tácticas). Después, ideas ordenadas por lo que más vende o más se ve, con la fuente. Si la idea
+   de JC no es la que mejor funciona, decírselo.
