@@ -75,6 +75,18 @@ imprimir es `entregas/NAMU_dosier_personajes.docx` (JC lo guarda en Drive; no es
 - Si Namu camina, Lula va con él. Referencia: `14_lula.jpg` y Higgsfield media
   `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`.
 
+### Láminas aprobadas en el estilo fijo (JC, 11 dic 2026). Usarlas como referencia al generar
+| Personaje | Lámina | Higgsfield job |
+|---|---|---|
+| Namu | `referencias/19_namu_lamina_aprobada.jpg` | `a475c917-d117-46a2-95bd-04ff27f414e4` |
+| Antón | `referencias/20_anton_lamina_aprobada.jpg` | `06b3f952-20e8-4359-b9bf-24eab091d070` |
+| Taro | `referencias/21_taro_lamina_aprobada.jpg` | `cc0efe54-290a-48f9-8b2b-559647892923` |
+| Taro y Namu | `referencias/22_taro_y_namu_lamina_aprobada.jpg` | `a010aee0-aa5d-48b2-b5b6-1a5e73fc7d90` |
+
+Pedir un personaje pasando su job de esta tabla más el modelo de estilo. Si la primera versión
+sale con contorno limpio o rayas en la ropa (le pasó a Taro), corregir con «Redraw exactly the
+second reference… The ONLY changes are the LINE and the WASH» antes de enseñarla.
+
 ## 4. Estilo fijo (aprobado por JC el 11 dic 2026). LEER ENTERO ANTES DE DIBUJAR
 
 JC: «A partir de ahora va a ser todo así, en este tono: los colores, los puntos, los trazos de
