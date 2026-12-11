@@ -22,3 +22,10 @@ description: Reglas fijas para dibujar, generar o editar a Rico (Crew Tales with
 ## Saludo de Rico (pedido por JC el 11 dic 2026)
 - Rico empieza siempre con «Kumusta!» (hola en filipino) y termina con «Salamat!» (gracias).
 - Ejemplo de la portada de crewtalesrico.com: «Kumusta! I'm Rico from the Philippines. Let's count down to home together. Salamat!»
+
+## Revisar el pin en todo (fallo del 11 dic 2026)
+
+La portada del PDF «Shore Leave Guide» salió con una foto de Rico sin pin. Antes de dar nada por bueno,
+mirar el pin en **cada** sitio donde sale Rico: web, PDF, invitaciones, portadas, vídeos. Usar siempre
+`/crew/rico.jpg` (lleva el pin) o una imagen comprobada igual.
+En los PDF, los enlaces tienen que poder pulsarse desde el teléfono.
