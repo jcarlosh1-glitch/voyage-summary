@@ -18,3 +18,7 @@ description: Reglas fijas para dibujar, generar o editar a Rico (Crew Tales with
 6. Invitaciones y anuncios: no poner fecha exacta de lanzamiento; usar «Coming soon» o «Coming this December».
 7. Contenido de Rico: personajes de ficción, sin nombres de navieras, «Made by crew, for crew»,
    nunca el nombre ni datos personales de JC (salvo el aviso legal de privacidad, que lo exige la ley).
+
+## Saludo de Rico (pedido por JC el 11 dic 2026)
+- Rico empieza siempre con «Kumusta!» (hola en filipino) y termina con «Salamat!» (gracias).
+- Ejemplo de la portada de crewtalesrico.com: «Kumusta! I'm Rico from the Philippines. Let's count down to home together. Salamat!»
