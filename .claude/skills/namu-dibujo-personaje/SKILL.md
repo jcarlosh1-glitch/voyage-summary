@@ -75,25 +75,41 @@ imprimir es `entregas/NAMU_dosier_personajes.docx` (JC lo guarda en Drive; no es
 - Si Namu camina, Lula va con él. Referencia: `14_lula.jpg` y Higgsfield media
   `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`.
 
-## 4. Estilo: dibujo a lápiz con acuarela ligera (modelo aprobado el 11 dic 2026)
+## 4. Estilo fijo: lápiz + acuarela aguada + puntitos (aprobado por JC el 11 dic 2026)
 
-**Modelo a seguir en TODOS los dibujos y láminas: `referencias/15_estilo_lapiz_aprobado.jpg`**
-(job `0688846c-69f5-4836-b295-f2ccb30dc3fb`). JC: «Este es lo que me gusta a mí, con lápiz. Así es
-como quiero que sean los dibujos de Namu.» Pasarlo siempre como referencia de estilo.
+**Modelo obligatorio para TODO dibujo y lámina: `referencias/15_estilo_lapiz_aprobado.jpg`**
+(job `6e20a1c7-f89a-4025-84eb-f7c10cff3988`, pasarlo siempre como referencia de estilo).
+JC: «A partir de ahora va a ser todo así, en este tono: los colores, los puntos, los trazos de lápiz.»
 
-- **Lápiz de grafito de verdad**, gris claro (nunca línea oscura ni negra): líneas sueltas y
-  repetidas, doble línea en algunas zonas, líneas de construcción y **rayado dentro de la ropa**.
-- **Acuarela siempre** (nunca color plano), ligera y limpia, **dentro del dibujo**. El lápiz manda.
-- **Sin manchas grandes que se salgan del contorno.** Fuera de la figura, como mucho unos puntitos.
-  JC rechazó la versión con manchas alrededor de los cuerpos («demasiadas manchas… unos puntitos sí»).
-- Colores suaves y poco detalle. Nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
-- En el prompt: «real graphite pencil sketch, light grey loose lines, double outlines, hatching
-  inside the clothes, light clean watercolour wash that stays inside the pencil outlines, no big
-  stains or splashes outside the figures, only a few tiny paint dots, pure white paper background,
-  hand made, not digital, not anime, not chibi», la altura en cabezas de cada personaje y la regla
-  de los ojos. Pasar como referencia el modelo fijo de Namu y la lámina 15.
-- Se genera sobre papel blanco y se monta sobre el fondo en modo «multiplicar», sin recortar:
-  así no quedan halos ni manchas blancas detrás de los personajes.
+Las tres cosas que tienen que verse siempre:
+
+1. **Trazos de lápiz.** Grafito gris, líneas sueltas y repetidas, doble línea en algunas zonas y
+   rayado suave dentro de la ropa. Se notan, pero no mandan sobre el color ni son negros.
+2. **Acuarela aguada, de fuerza media.** Dentro de cada prenda el color pasa de una zona oscura
+   (pigmento acumulado en sombras y pliegues) a otra clara y diluida, con transiciones blandas.
+   En dos o tres sitios se corre un poco fuera de la línea. Ni pálido ni fuerte.
+3. **Puntitos de acuarela alrededor.** Unos veinte, pequeños, en ocre, naranja, azul grisáceo y
+   melocotón, cerca de las figuras y nunca encima. Se añaden con `puntitos.py`.
+
+Lo que JC rechazó ese día, en orden (no repetir):
+- Manchas grandes que salen del cuerpo y lo rodean («demasiadas manchas»).
+- Color liso y limpio dentro de la ropa («no veo diferentes colores en la ropa»).
+- Rayas o brillos blancos y pinceladas en diagonal («no trazos blancos… manchas de acuarela»).
+- Colores pálidos (no rebajar el color a mano después de generar).
+- Color muy saturado con textura densa de motas, aunque se parezca al libro («demasiado fuerte»).
+- Y siempre: nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
+
+Prompt base (añadir personajes, alturas en cabezas y regla de los ojos):
+«loose light graphite pencil lines with double outlines and soft hatching; watercolour painted
+wet-on-wet by hand with a soft round brush: inside each garment the wash flows from a darker pooled
+area of pigment to a much lighter diluted area, soft bleeding transitions, gentle blooms, a second
+darker glaze in shadows and folds; medium strength colour, clearly coloured but soft, not saturated,
+not pale; in two or three places the wash softly bleeds a little past the pencil line; no dense
+speckled texture, no diagonal brush stripes, no hard white streaks, no big stains around the
+figures; pure white paper background; hand made, children's picture book, not digital, not anime».
+
+Después de generar: medir (sección 8), ajustar alturas, `python3 puntitos.py dibujo.png salida.png`
+y montar sobre el fondo en modo «multiplicar», sin recortar (así no quedan halos blancos).
 
 ## 5. Paleta (`referencias/02_paletas.jpg`; Procreate: `NAMU_paleta.swatches`)
 
@@ -137,12 +153,15 @@ como quiero que sean los dibujos de Namu.» Pasarlo siempre como referencia de e
 
 ## 8. Lista antes de enseñar cualquier prueba
 
+- [ ] Estilo fijo (sección 4), comparado al lado de `referencias/15_estilo_lapiz_aprobado.jpg`: trazos
+  de lápiz, acuarela aguada de oscuro a claro con fuerza media, y puntitos alrededor
+- [ ] Antón mide lo mismo que Taro (6 cabezas) y Namu le llega al hombro (77 %)
 - [ ] He mirado `referencias/` y he pasado el modelo fijo y la lámina de estilo
 - [ ] Cada figura de pie medida: Namu 5,5 · Taro 6 · Antón 6 · Namu al hombro de Taro
 - [ ] Ojos ampliados y comparados con el libro: cerrados, panza hacia abajo, sin anime
-- [ ] Se ven los trazos de lápiz y la doble línea; color suave; poco detalle
+- [ ] Sin manchas grandes alrededor, sin rayas blancas, ni pálido ni fuerte; poco detalle
 - [ ] Taro delgado y con el kimono oscuro; Namu ni delgado ni gordito
-- [ ] Fondo blanco o mandala; sitio para el texto; logo lejos de la cabeza
+- [ ] Fondo blanco, mandala o aguada muy ligera; sitio para el texto; logo lejos de la cabeza
 - [ ] Lula si Namu camina
 Si algo falla, no se envía: se corrige o se le dice a JC qué falla.
 
