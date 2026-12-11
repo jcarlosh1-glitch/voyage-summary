@@ -75,20 +75,25 @@ imprimir es `entregas/NAMU_dosier_personajes.docx` (JC lo guarda en Drive; no es
 - Si Namu camina, Lula va con él. Referencia: `14_lula.jpg` y Higgsfield media
   `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`.
 
-## 4. Estilo: boceto de cuaderno, no dibujo de ordenador
+## 4. Estilo: dibujo a lápiz con acuarela ligera (modelo aprobado el 11 dic 2026)
 
-- Lápiz gris suave. Líneas sueltas, repetidas, con **doble línea** en algunas zonas, líneas de
-  construcción a la vista y rayado dentro de la ropa. Nunca un contorno limpio que rodee toda la
-  figura (parece un recortable).
-- Color: acuarela suave y rebajada, que no llega a la línea y deja papel blanco. Poco detalle.
-- JC rechazó las láminas de color «hechas con ordenador» (parecían dibujos animados japoneses).
-  **Referencia buena de color: `11_taro_y_namu_estilo_color.jpg`** (job
-  `574c376a-79ac-4b4c-89e4-11e88856e337`). Después de generar, rebajar el color a mano (≈ 0,82).
-- Nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
-- En el prompt: «hand-drawn sketchbook, loose graphite pencil, double overlapping outlines, hatching,
-  pale washed-out watercolour, pure white paper background, not digital, not anime, not chibi», la
-  altura en cabezas de cada personaje y la regla de los ojos. Pasar siempre como referencia el modelo
-  fijo de Namu y la lámina de estilo.
+**Modelo a seguir en TODOS los dibujos y láminas: `referencias/15_estilo_lapiz_aprobado.jpg`**
+(job `0688846c-69f5-4836-b295-f2ccb30dc3fb`). JC: «Este es lo que me gusta a mí, con lápiz. Así es
+como quiero que sean los dibujos de Namu.» Pasarlo siempre como referencia de estilo.
+
+- **Lápiz de grafito de verdad**, gris claro (nunca línea oscura ni negra): líneas sueltas y
+  repetidas, doble línea en algunas zonas, líneas de construcción y **rayado dentro de la ropa**.
+- **Acuarela siempre** (nunca color plano), ligera y limpia, **dentro del dibujo**. El lápiz manda.
+- **Sin manchas grandes que se salgan del contorno.** Fuera de la figura, como mucho unos puntitos.
+  JC rechazó la versión con manchas alrededor de los cuerpos («demasiadas manchas… unos puntitos sí»).
+- Colores suaves y poco detalle. Nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
+- En el prompt: «real graphite pencil sketch, light grey loose lines, double outlines, hatching
+  inside the clothes, light clean watercolour wash that stays inside the pencil outlines, no big
+  stains or splashes outside the figures, only a few tiny paint dots, pure white paper background,
+  hand made, not digital, not anime, not chibi», la altura en cabezas de cada personaje y la regla
+  de los ojos. Pasar como referencia el modelo fijo de Namu y la lámina 15.
+- Se genera sobre papel blanco y se monta sobre el fondo en modo «multiplicar», sin recortar:
+  así no quedan halos ni manchas blancas detrás de los personajes.
 
 ## 5. Paleta (`referencias/02_paletas.jpg`; Procreate: `NAMU_paleta.swatches`)
 
@@ -101,12 +106,25 @@ imprimir es `entregas/NAMU_dosier_personajes.docx` (JC lo guarda en Drive; no es
 - Fondos: tronco #CCB484, tronco oscuro #845424, musgo #A8A45C, piedra #B8B2A6, pizarra #7E8590,
   madera #A86B3C, flor #EC6C12.
 
-## 6. Fondo: solo dos opciones
+## 6. Fondo
 
 1. Papel blanco con el objeto suelto (un árbol, piedras, banderas de oración…), o
-2. Las láminas de mandala del libro: línea suave teñida con la paleta (~38 %), solo sobre el papel.
+2. Las láminas de mandala del libro: línea suave, solo sobre el papel, o
+3. Papel de color con una aguada de acuarela **muy ligera** (crema, verde salvia, arena), más
+   suave todavía en los bordes; puede llevar el mandala tenue en una esquina. JC: «no pongas tanta
+   acuarela por los bordes, más ligerito».
 - Prohibido: paisajes pintados enteros, montañas, cielos, aulas. Logo y mandalas nunca encima ni
   pegados a la cabeza de un personaje. Dejar sitio libre para el texto.
+
+## 6 bis. Publicaciones para redes (modelo: `referencias/16_post_modelo_los_3_sonidos.jpg`)
+
+- **Lo primero y más grande es el gancho**: una pregunta que nombra a quien va dirigido
+  («¿Eres docente?»). Sin etiqueta que repita la misma palabra.
+- Debajo, qué se lleva y cuánto dura («Prueba este juego con tu grupo. Solo dura 1 minuto»).
+- El nombre de la pieza va abajo, pequeño. Al final, una llamada a la web
+  («Más ejercicios en universonamu.com»); comprobar antes que esa página existe.
+- Para docentes, vocabulario pedagógico («grupo», «escucha atenta», «volver a la calma»); nunca
+  «cuando gritan» ni «clase movida».
 
 ## 7. Cómo se trabaja con JC
 
