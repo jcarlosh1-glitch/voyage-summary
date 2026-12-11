@@ -82,7 +82,13 @@ Si algo falla, no se envía: se corrige o se dice a JC qué falla.
 
 ## 7. Proporciones (libro)
 - Namu mide unas 5 cabezas de alto (medido en el boceto original del libro). No hacerlo «chibi» de 4.
-  Lámina de proporciones aprobada: Higgsfield `0fe1df43-43e9-413d-8b18-cd07df4bdd55`.
+  **MODELO DE CUERPO APROBADO por JC (11 dic 2026): Higgsfield `437b1d19-5f24-4758-9960-804b8173e4f0`.**
+  Es el Namu del libro (de pie, mano en la barbilla, bastón) con el acabado de la lámina 1: trazo de
+  lápiz fino y acuarela con manchas. Niño de 5 años, ni delgado ni gordito, unas 5 cabezas.
+  Toda lámina o escena de cuerpo entero se hace con esta imagen de referencia (y la del libro,
+  media `b9268817-812c-4418-acc4-dd33025649ef`). Las láminas `0fe1df43` y `93e2b3ec` quedan RECHAZADAS
+  (demasiado delgado / demasiado gordo).
+  Antes de cambiar nada del personaje (cuerpo, ropa, cara), consultar a JC y enseñar prueba.
 - **Medidas aprobadas por JC (11 dic 2026, ficha a lápiz «ficha_medidas»)**: Namu 5 cabezas; Taro unas
   6 cabezas suyas; Namu ≈ 70 % de la altura de Taro: su cabeza llega al pecho de Taro, casi al hombro
   (ya NO a la cintura u obi: eso era antes y quedaba muy pequeño). Lula: libélula del largo de la mano
