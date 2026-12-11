@@ -88,3 +88,9 @@ Lo que no aplique a una app (por ejemplo, pagos en una app sin pagos) se dice y 
 14. Historial: buscar claves filtradas en git; si aparece alguna, anularla y cambiarla
      (eso lo hace JC, con su cuenta).
 15. Al final: probar las protecciones y dar el informe.
+
+## Rico (Crew Tales with Rico) · pedido por JC el 11 dic 2026
+
+- Rico lleva **siempre** el pin de la bandera de Filipinas en el polo, más pequeño que su placa «RICO».
+  Ver la skill `rico-personaje` (`.claude/skills/rico-personaje/`) antes de crear cualquier imagen, vídeo o página con Rico.
+- En invitaciones no se pone la fecha exacta del lanzamiento: «Coming soon» o «Coming this December».
