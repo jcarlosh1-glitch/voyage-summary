@@ -75,41 +75,84 @@ imprimir es `entregas/NAMU_dosier_personajes.docx` (JC lo guarda en Drive; no es
 - Si Namu camina, Lula va con él. Referencia: `14_lula.jpg` y Higgsfield media
   `c80ebf20-5b10-442f-ae4b-ec847dcfc65e`.
 
-## 4. Estilo fijo: lápiz + acuarela aguada + puntitos (aprobado por JC el 11 dic 2026)
+## 4. Estilo fijo (aprobado por JC el 11 dic 2026). LEER ENTERO ANTES DE DIBUJAR
 
-**Modelo obligatorio para TODO dibujo y lámina: `referencias/15_estilo_lapiz_aprobado.jpg`**
-(job `6e20a1c7-f89a-4025-84eb-f7c10cff3988`, pasarlo siempre como referencia de estilo).
-JC: «A partir de ahora va a ser todo así, en este tono: los colores, los puntos, los trazos de lápiz.»
+JC: «A partir de ahora va a ser todo así, en este tono: los colores, los puntos, los trazos de
+lápiz.» Y después, cuando una lámina volvió a salir mal: «Repite los mismos errores. Por eso tenéis
+que crear un skill… una instrucción bastante concreta, matizando cada detalle y poniendo de ejemplo
+la imagen.» Esta sección es esa instrucción. No se interpreta: se cumple punto por punto.
 
-Las tres cosas que tienen que verse siempre:
+**Imágenes que hay que ABRIR Y MIRAR antes de generar nada** (con Read, no vale recordarlas):
+- `referencias/15_estilo_lapiz_aprobado.jpg`: EL modelo. Todo dibujo nuevo tiene que parecer hecho
+  por la misma mano, el mismo día.
+- `referencias/17_bien_y_mal.jpg`: el modelo junto a las cinco versiones que JC rechazó.
+- `referencias/18_linea_de_lapiz_bien_y_mal.jpg`: la línea de lápiz ampliada, bien y mal.
+- `referencias/16_post_modelo_los_3_sonidos.jpg`: cómo queda montado en una publicación.
 
-1. **Trazos de lápiz.** Grafito gris, líneas sueltas y repetidas, doble línea en algunas zonas y
-   rayado suave dentro de la ropa. Se notan, pero no mandan sobre el color ni son negros.
-2. **Acuarela aguada, de fuerza media.** Dentro de cada prenda el color pasa de una zona oscura
-   (pigmento acumulado en sombras y pliegues) a otra clara y diluida, con transiciones blandas.
-   En dos o tres sitios se corre un poco fuera de la línea. Ni pálido ni fuerte.
-3. **Puntitos de acuarela alrededor.** Unos veinte, pequeños, en ocre, naranja, azul grisáceo y
-   melocotón, cerca de las figuras y nunca encima. Se añaden con `puntitos.py`.
+### 4.1 La línea de lápiz (lo que más veces ha fallado)
+- Lápiz de grafito **gris claro y fino**. Nunca negro, nunca tinta, nunca trazo grueso.
+- Cada contorno está dibujado **dos o tres veces**, con líneas que se cruzan y **no cierran** la
+  forma. Tiene que haber huecos: sitios donde el contorno se interrumpe.
+- **Líneas de construcción a la vista**: eje vertical de la cara, óvalo de la cabeza repasado,
+  líneas rectas de encaje en brazos y piernas.
+- **Rayado suelto dentro de la ropa** (pliegues y sombras), en trazos cortos.
+- **Algunos trazos sueltos separados del contorno** (cabeza, hombro, bajo de la ropa, suelo).
+- PROHIBIDO: una sola línea oscura y continua que rodea toda la figura. Si al entornar los ojos
+  la figura parece un recortable o una pegatina, está mal (ejemplo en la lámina 18, derecha).
+- Los ojos cerrados son un trazo fino de lápiz, no dos rayas negras gruesas.
 
-Lo que JC rechazó ese día, en orden (no repetir):
-- Manchas grandes que salen del cuerpo y lo rodean («demasiadas manchas»).
-- Color liso y limpio dentro de la ropa («no veo diferentes colores en la ropa»).
-- Rayas o brillos blancos y pinceladas en diagonal («no trazos blancos… manchas de acuarela»).
-- Colores pálidos (no rebajar el color a mano después de generar).
-- Color muy saturado con textura densa de motas, aunque se parezca al libro («demasiado fuerte»).
-- Y siempre: nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
+### 4.2 La acuarela
+- **Aguada, pintada en húmedo.** Dentro de CADA prenda el color pasa de una zona oscura (pigmento
+  acumulado en sombras y pliegues) a una zona clara y diluida, con transición blanda.
+- **Fuerza media.** Ni pálido (lámina 17, «color liso») ni saturado (lámina 17, «demasiado fuerte»).
+  Prueba rápida: al lado del modelo, el naranja de la túnica y el ocre de la rebeca se ven igual.
+- La prenda está **toda pintada**: sin rayas blancas, sin brillos blancos, sin pinceladas en diagonal.
+- En **dos o tres sitios** el color se corre un poco fuera de la línea. No más.
+- PROHIBIDO: manchas grandes que salen del cuerpo y lo rodean; color plano y limpio; textura densa
+  de motitas como papel de lija; rebajar o subir el color a mano después de generar.
 
-Prompt base (añadir personajes, alturas en cabezas y regla de los ojos):
-«loose light graphite pencil lines with double outlines and soft hatching; watercolour painted
-wet-on-wet by hand with a soft round brush: inside each garment the wash flows from a darker pooled
-area of pigment to a much lighter diluted area, soft bleeding transitions, gentle blooms, a second
-darker glaze in shadows and folds; medium strength colour, clearly coloured but soft, not saturated,
-not pale; in two or three places the wash softly bleeds a little past the pencil line; no dense
-speckled texture, no diagonal brush stripes, no hard white streaks, no big stains around the
-figures; pure white paper background; hand made, children's picture book, not digital, not anime».
+### 4.3 Los puntitos
+- Unos **16 a 22**, de 3 a 8 píxeles de radio (en un dibujo de 880 de ancho), en ocre, naranja, azul
+  grisáceo y melocotón. Cerca de las figuras, nunca encima, nunca amontonados.
+- Se ponen SIEMPRE con `python3 puntitos.py dibujo.png salida.png` para que salgan iguales.
 
-Después de generar: medir (sección 8), ajustar alturas, `python3 puntitos.py dibujo.png salida.png`
-y montar sobre el fondo en modo «multiplicar», sin recortar (así no quedan halos blancos).
+### 4.4 Cómo se genera (siempre igual)
+1. Abrir y mirar las cuatro imágenes de arriba.
+2. Generar en Higgsfield (`gpt_image_2_6`) pasando SIEMPRE como referencia de estilo el job
+   `6e20a1c7-f89a-4025-84eb-f7c10cff3988` (el modelo) y, además, la ficha del personaje.
+3. Prompt: copiar este bloque entero y añadir solo personaje, postura, altura en cabezas y ojos:
+   «real loose graphite pencil sketch: very light soft grey pencil, thin, sketchy, broken and
+   searching lines drawn several times, double and triple overlapping strokes that do not close
+   the shape, visible construction lines on head and body, loose hatching inside the clothes, a
+   few stray pencil strokes floating slightly away from the contour; NOT a clean continuous dark
+   outline, no black line, no inked contour, no sticker or cut-out look. Watercolour painted
+   wet-on-wet by hand with a soft round brush: inside each garment the wash flows from a darker
+   pooled area of pigment to a much lighter diluted area, soft bleeding transitions, gentle
+   blooms, a second darker glaze in shadows and folds; medium strength colour, clearly coloured
+   but soft, not saturated, not pale; in two or three places the wash softly bleeds a little past
+   the pencil line; no dense speckled texture, no diagonal brush stripes, no hard white streaks,
+   no big stains around the figures. Pure white paper background, hand made, children's picture
+   book, not digital, not anime.»
+4. Medir con `medir.py` y ajustar alturas (sección 1).
+5. `puntitos.py`.
+6. **Control obligatorio:** `python3 comparar.py dibujo.png comparacion.png` y MIRAR la comparación
+   (entera y ampliada). Repasar 4.1, 4.2 y 4.3 punto por punto contra lo que se ve. Si falla uno
+   solo, NO se le enseña a JC: se corrige sobre el mismo dibujo (pasándolo como segunda referencia
+   y diciendo «the ONLY change is…») y se vuelve a comparar.
+7. Montar sobre el fondo en modo «multiplicar», sin recortar (así no quedan halos blancos).
+
+### 4.5 Errores ya cometidos (cada uno costó una prueba rechazada)
+| Qué salió | Qué dijo JC | Cómo se evita |
+|---|---|---|
+| Manchas grandes alrededor de los cuerpos | «Demasiadas manchas… unos puntitos sí» | 4.2 y 4.3 |
+| Color liso dentro de la ropa | «No veo diferentes colores en la ropa» | 4.2, de oscuro a claro |
+| Rayas y brillos blancos | «No trazos blancos… manchas de acuarela» | 4.2, prenda toda pintada |
+| Color rebajado a mano | «Están muy pálidos los colores» | no tocar el color después |
+| Color saturado tipo libro | «Demasiado fuerte» | 4.2, fuerza media |
+| Contorno limpio y cerrado | «Repite los mismos errores… trazos que se vean sueltos» | 4.1 y control del paso 6 |
+| Namu más bajo junto a Antón | «El profesor tiene que ser tan alto como Taro» | sección 1, medir siempre |
+
+Y siempre: nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
 
 ## 5. Paleta (`referencias/02_paletas.jpg`; Procreate: `NAMU_paleta.swatches`)
 
@@ -153,8 +196,12 @@ y montar sobre el fondo en modo «multiplicar», sin recortar (así no quedan ha
 
 ## 8. Lista antes de enseñar cualquier prueba
 
-- [ ] Estilo fijo (sección 4), comparado al lado de `referencias/15_estilo_lapiz_aprobado.jpg`: trazos
-  de lápiz, acuarela aguada de oscuro a claro con fuerza media, y puntitos alrededor
+- [ ] He abierto y mirado las láminas 15, 17 y 18 ANTES de generar
+- [ ] He pasado `comparar.py` y he mirado la comparación entera y ampliada
+- [ ] Línea (4.1): gris clara, repetida, con huecos, construcción a la vista, trazos sueltos; NO
+  contorno limpio y cerrado
+- [ ] Acuarela (4.2): de oscuro a claro en cada prenda, fuerza media, sin blancos ni manchas fuera
+- [ ] Puntitos (4.3) puestos con `puntitos.py`
 - [ ] Antón mide lo mismo que Taro (6 cabezas) y Namu le llega al hombro (77 %)
 - [ ] He mirado `referencias/` y he pasado el modelo fijo y la lámina de estilo
 - [ ] Cada figura de pie medida: Namu 5,5 · Taro 6 · Antón 6 · Namu al hombro de Taro
