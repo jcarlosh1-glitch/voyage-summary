@@ -81,15 +81,19 @@ Se toma la técnica, nunca la obra ni el estilo personal de otro artista.
 Si algo falla, no se envía: se corrige o se dice a JC qué falla.
 
 ## 7. Proporciones (libro)
-- Namu mide unas 5 cabezas de alto (medido en el boceto original del libro). No hacerlo «chibi» de 4.
-  **MODELO DE CUERPO APROBADO por JC (11 dic 2026): Higgsfield `437b1d19-5f24-4758-9960-804b8173e4f0`.**
+- Namu mide 5,5 cabezas de alto (decisión de JC 11 dic 2026; el boceto del libro da unas 5). No hacerlo «chibi».
+  **MODELO FIJO APROBADO por JC (11 dic 2026): media Higgsfield `2e83b2d0-c94e-4187-8daf-7b07a269a52e`
+  (generado `9fdeb5db`, estirado a mano). MIDE 5,5 CABEZAS (coronilla a barbilla x 5,5 = coronilla a planta),
+  cabeza algo estrecha, lápiz suelto con dobles líneas en algunas zonas. JC: «no vuelvas a cambiar la forma
+  ni la altura». Medir CADA figura de cada lámina antes de enseñarla; si no da 5,5 cabezas, corregir o repetir.**
+  Modelo anterior (5 cabezas, ya superado): `437b1d19-5f24-4758-9960-804b8173e4f0`.
   Es el Namu del libro (de pie, mano en la barbilla, bastón) con el acabado de la lámina 1: trazo de
-  lápiz fino y acuarela con manchas. Niño de 5 años, ni delgado ni gordito, unas 5 cabezas.
-  Toda lámina o escena de cuerpo entero se hace con esta imagen de referencia (y la del libro,
+  lápiz fino y acuarela con manchas. Niño de 5 años, ni delgado ni gordito.
+  Toda lámina o escena de cuerpo entero se hace con el modelo fijo de referencia (y la del libro,
   media `b9268817-812c-4418-acc4-dd33025649ef`). Las láminas `0fe1df43` y `93e2b3ec` quedan RECHAZADAS
   (demasiado delgado / demasiado gordo).
   Antes de cambiar nada del personaje (cuerpo, ropa, cara), consultar a JC y enseñar prueba.
-- **Medidas aprobadas por JC (11 dic 2026, ficha a lápiz «ficha_medidas»)**: Namu 5 cabezas; Taro unas
+- **Medidas aprobadas por JC (11 dic 2026, ficha a lápiz «ficha_medidas»)**: Namu 5 cabezas (ahora 5,5, ver arriba); Taro unas
   6 cabezas suyas; Namu ≈ 70 % de la altura de Taro: su cabeza llega al pecho de Taro, casi al hombro
   (ya NO a la cintura u obi: eso era antes y quedaba muy pequeño). Lula: libélula del largo de la mano
   de Namu. Todos sobre la misma línea de suelo. Ficha base: Higgsfield `06dc4f25-7520-407e-854f-da8cf2638b65`
