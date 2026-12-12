@@ -16,7 +16,7 @@ Nunca se borra una línea. Si JC cambia algo, línea nueva que diga a cuál sust
 | F8 | Respiración: rizo de aire pequeño y blanco, como en el libro | escenas de respirar |
 | F9 | Nada tapa una cara; nadie mueve la boca; voz de Lula de referencia | todas |
 | F10 | La música la elige JC | montaje |
-| F11 | Cierre: lema + «Visita a Namu en universonamu.com», enteros y quietos 2 s | cierre |
+| F11 | Cierre: lema + «Visita a Namu en universonamu.com», enteros y quietos 2 s; la narradora dice la web en voz alta | cierre |
 | F12 | Edad: «de 5 a 9 años» | textos |
 | F13 | Créditos: precio antes, prueba barata, máximo dos intentos por toma | todas |
 | F14 | Consejos, tres portadas y copia en Drive antes de publicar | final |

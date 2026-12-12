@@ -132,6 +132,8 @@ Salen de las correcciones del reel del 12 dic 2026 y de las normas anteriores de
 10. La música la elige JC.
 11. Cierre: el lema «Una respiración cada vez» y la llamada «Visita a Namu en universonamu.com»,
     escritos o levantados en el papel, **enteros y quietos dos segundos** antes del final.
+    La narradora **dice también la web en voz alta** («Visita a Namu en universonamu.com») y el
+    cierre dura lo que haga falta para que la frase quepa entera con la tira ya quieta.
 12. Edad en los textos: «de 5 a 9 años».
 13. Créditos: precio antes de cada vídeo, una prueba barata primero, máximo dos intentos por toma.
 14. Antes de publicar: consejos de mejora, las tres portadas en estilo web, y copia en Drive
