@@ -259,6 +259,21 @@ Y siempre: nada de manga, anime, chibi, acabado liso ni «dibujo de IA».
 - [ ] Lula si Namu camina
 Si algo falla, no se envía: se corrige o se le dice a JC qué falla.
 
+## 8 bis. Antes de animar un vídeo (obligatorio, JC 12 dic 2026)
+
+Viene de los fallos del reel «Todo empezó así» (`fallos-reel-12dic.md`). No se lanza ningún vídeo sin pasar
+esto sobre CADA imagen de escena, puesta al lado de la anterior y del dibujo del libro:
+
+- [ ] Namu es el del libro: se genera dando `referencias/25_namu_original_que_camina.jpg` como imagen de
+      referencia («copiado fielmente, no rediseñar»), nunca descrito con palabras. JC, 12 dic: es un niño de
+      7/8 años, alto y delgado, nariz muy corta, oreja pequeña.
+- [ ] Namu y Taro miden lo mismo que en la escena anterior (medir en píxeles; ninguno encoge al sentarse).
+- [ ] Taro con barba, más alto que Namu; nada tapa ni roza una cara.
+- [ ] Nada aparece antes de que la pluma lo dibuje; la pluma no se levanta ni se para; una sola toma.
+- [ ] Efectos (aire, respiración): mirar antes cómo son en el libro; si no se puede ver la página, pedirla.
+- [ ] Las imágenes cuestan 1 crédito cada una; el vídeo 2 por segundo. Decir el saldo real antes de lanzar.
+- [ ] Enseñar a JC la tira de imágenes y esperar su sí antes del primer vídeo.
+
 ## 9. Para dibujar a mano (JC, iPad y papel)
 
 **Procreate:** boceto «HB Pencil» al 30 %; línea «6B Pencil» 3–5 %, trazos repetidos y abiertos;
