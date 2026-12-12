@@ -80,7 +80,7 @@ label.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
   <div class="wrap">
     <div>
       <h1>Unicornio: escapadas de fin de semana por debajo de su precio normal</h1>
-      <p class="sub">Sobre todo España: ciudades y montaña (Pirineo, Picos de Europa, Sierra Nevada…), y también Europa. Enero a marzo, viernes a domingo, 2 personas, solo alojamiento. En España vale cualquier tipo de hotel o casa con nota 4,5 o más. Unicornio = al menos un 25 % más barato de lo normal en ese sitio.</p>
+      <p class="sub">Sobre todo España: ciudades y montaña (Pirineo, Picos de Europa, Sierra Nevada…), y también Europa. Enero a marzo, viernes a domingo, 2 personas, solo alojamiento. Solo hoteles de 4★ y 5★; en España, con nota 4,5 o más. Unicornio = al menos un 25 % más barato de lo normal en ese sitio.</p>
       <p class="sub" id="upd" style="margin-top:12px">Cargando datos…</p>
     </div>
     <div class="star" id="star" aria-live="polite">
@@ -219,7 +219,7 @@ function ruler(){
 $('fZone').addEventListener('change',()=>{cities();render()});
 ['fSort','fCity','fWk','fMax','fUni','fApt','fAir','fInc'].forEach(id=>$(id).addEventListener(id==='fMax'?'input':'change',render));
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  D=d;
+  D=d;D.deals=D.deals.filter(x=>(+x.s||0)>=4);
   
   if(D.highlight)$('fWk').insertAdjacentHTML('beforeend',`<option value="hl">⭐ ${esc(D.highlight.label)} (${esc(wk(D.highlight.ci,D.highlight.co))})</option>`);
   D.weekends.forEach(([a,b])=>$('fWk').insertAdjacentHTML('beforeend',`<option value="${esc(a)}">${esc(wk(a,b))}</option>`));
