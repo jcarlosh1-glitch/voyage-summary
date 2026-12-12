@@ -87,6 +87,39 @@ Pedir un personaje pasando su job de esta tabla más el modelo de estilo. Si la 
 sale con contorno limpio o rayas en la ropa (le pasó a Taro), corregir con «Redraw exactly the
 second reference… The ONLY changes are the LINE and the WASH» antes de enseñarla.
 
+## 3 bis. ESTILO VIGENTE desde el 12 dic 2026 (manda sobre la sección 4 donde choquen)
+
+JC comparó las láminas del 11 dic con su Namu original (`referencias/25_namu_original_que_camina.jpg`,
+Higgsfield media `2e83b2d0-c94e-4187-8daf-7b07a269a52e`) y dijo: «no se parecen», «es menos
+cartoon, este es el original», «es más original así». Aprobó con «adelante» estas dos fichas:
+
+| Personaje | Ficha | Higgsfield job |
+|---|---|---|
+| Taro | `referencias/23_taro_ficha_aprobada_12dic.jpg` | `3e24d140-872b-448c-93d0-3ad86ffa310d` |
+| Antón | `referencias/24_anton_ficha_aprobada_12dic.jpg` | `3b802724-fb38-48b7-8fc7-e56cfbf65d25` |
+
+Las láminas de la tabla del 11 dic (19 a 22) quedan como versión anterior: no usarlas de modelo.
+Las medidas no cambian (Namu 5,5 cabezas y 77 % de Taro; Taro y Antón 6 cabezas).
+
+Qué es este estilo, con las palabras de JC:
+- **Menos cartoon.** Cabeza pequeña y natural como la del Namu original; nada de cabezón redondo de
+  bebé ni cara mofletuda. Piel tostada cálida, no pálida. **Sin coloretes redondos rosas** («sin
+  manchas en la cara»); como mucho un tinte cálido muy leve. Ojos cerrados en media luna, como siempre.
+- **Ropa a toquecitos de acuarela** en varios tonos del mismo color, pliegues solo con tonos más
+  oscuros. «Sin destello blanco en la ropa, solo los bordes inacabados», «no quiero pinceladas,
+  quiero manchas», «manchas, no líneas». Nada de rayas en diagonal ni parches geométricos.
+- **Kimono de Taro gris pizarra oscuro**, liso, con faja plana del mismo color (sin nudo, sin
+  marrón). Cara sencilla, sin arrugas. «Mantén su formato».
+- **Líneas: «a lápiz suave».** Contorno y trazos en grafito gris claro, fino. Nunca tinta negra.
+- **Algunas líneas sueltas de boceto** alrededor de hombros, mangas, costados y pies, y algún
+  contorno repasado dos veces. Pocas. Ninguna sobre las cabezas calvas (parecen pelos).
+- **Unas manchitas**: pocas salpicaduras de acuarela alrededor y aguada ocre en el suelo.
+- Papel crema cálido. Que parezca hecho a mano, «no dibujo IA».
+
+Cómo se genera: primera referencia = el personaje (job de la tabla o el Namu original); segunda =
+una ficha aprobada de la tabla «solo para el acabado». Para corregir, «Redraw exactly this
+reference… ONLY ONE CHANGE». Las referencias de otros artistas que manda JC: solo la técnica.
+
 ## 4. Estilo fijo (aprobado por JC el 11 dic 2026). LEER ENTERO ANTES DE DIBUJAR
 
 JC: «A partir de ahora va a ser todo así, en este tono: los colores, los puntos, los trazos de
