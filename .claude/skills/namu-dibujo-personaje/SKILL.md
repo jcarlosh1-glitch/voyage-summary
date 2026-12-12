@@ -270,7 +270,9 @@ esto sobre CADA imagen de escena, puesta al lado de la anterior y del dibujo del
 - [ ] Namu y Taro miden lo mismo que en la escena anterior (medir en píxeles; ninguno encoge al sentarse).
 - [ ] Taro con barba, más alto que Namu; nada tapa ni roza una cara.
 - [ ] Nada aparece antes de que la pluma lo dibuje; la pluma no se levanta ni se para; una sola toma.
-- [ ] Efectos (aire, respiración): mirar antes cómo son en el libro; si no se puede ver la página, pedirla.
+- [ ] Efectos (aire, respiración): mirar antes cómo son en el libro (está en el Drive de JC; el aire es el rizo
+      blanco de acuarela de la pág. 18, pequeño, sin línea ni palabra: JC lo prefirió pequeño el 12 dic).
+- [ ] La sombra del suelo coincide con lo que hay encima (no la de una pose anterior); sin hierba ni añadidos.
 - [ ] Las imágenes cuestan 1 crédito cada una; el vídeo 2 por segundo. Decir el saldo real antes de lanzar.
 - [ ] Enseñar a JC la tira de imágenes y esperar su sí antes del primer vídeo.
 
