@@ -91,10 +91,12 @@ second reference… The ONLY changes are the LINE and the WASH» antes de enseñ
 
 JC comparó las láminas del 11 dic con su Namu original (`referencias/25_namu_original_que_camina.jpg`,
 Higgsfield media `2e83b2d0-c94e-4187-8daf-7b07a269a52e`) y dijo: «no se parecen», «es menos
-cartoon, este es el original», «es más original así». Aprobó con «adelante» estas dos fichas:
+cartoon, este es el original», «es más original así». Aprobó estas fichas (Taro y Antón con
+«adelante», Namu con «me vale»):
 
 | Personaje | Ficha | Higgsfield job |
 |---|---|---|
+| Namu | `referencias/26_namu_ficha_aprobada_12dic.jpg` | `335232bc-7f12-46af-afc5-6de95c0d7bb8` |
 | Taro | `referencias/23_taro_ficha_aprobada_12dic.jpg` | `3e24d140-872b-448c-93d0-3ad86ffa310d` |
 | Antón | `referencias/24_anton_ficha_aprobada_12dic.jpg` | `3b802724-fb38-48b7-8fc7-e56cfbf65d25` |
 
