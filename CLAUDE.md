@@ -129,3 +129,10 @@ El informe se guarda fuera del repositorio para que Netlify no lo publique.
 
 Antes de generar o retocar cualquier imagen de NAMU, usar la skill `namu-dibujo-personaje`
 (`.claude/skills/namu-dibujo-personaje/`) y pasar su lista final antes de enseñar la prueba.
+
+## Control de vídeo de NAMU (pedido por JC el 12 dic 2026)
+
+Antes de generar una imagen clave o una toma de vídeo de NAMU, y antes de enseñar cualquier
+prueba, usar la skill `namu-control-video` (`.claude/skills/namu-control-video/`): hoja de
+instrucciones numerada que nunca se borra, guion con herramienta por escena, tres revisiones con
+comparación lado a lado (la tercera por otro agente) y tabla «pasa / falla» con cada prueba.
