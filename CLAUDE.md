@@ -112,3 +112,20 @@ castellano en `LEEME-JC.md` de esa carpeta. Antes de publicar una app nueva o un
 
 Solo código y pruebas locales con datos inventados; nunca atacar la web publicada ni datos reales.
 El informe se guarda fuera del repositorio para que Netlify no lo publique.
+
+## Normas de JC para hablar y enseñar pruebas (11 dic 2026)
+
+1. **Mensajes escuetos, una pregunta cada vez.** JC responde y se pasa a la siguiente.
+   Nada de listas largas ni varias preguntas en el mismo mensaje.
+2. **Prueba en PNG antes de aplicar nada.** En todos los proyectos (NAMU, Rico, CruiseStamp,
+   CafeStamp…), cualquier diseño se le enseña primero como PNG. No se sube, programa ni cambia
+   nada hasta que JC lo vea y diga que sí.
+3. **Marketing: mirar el mercado antes de contestar.** Ante cualquier encargo de marketing, primero
+   un repaso rápido de lo último que funciona online (mejores webs y cuentas del nicho, y sus
+   tácticas). Después, ideas ordenadas por lo que más vende o más se ve, con la fuente. Si la idea
+   de JC no es la que mejor funciona, decírselo.
+
+## Dibujo de Namu (11 dic 2026)
+
+Antes de generar o retocar cualquier imagen de NAMU, usar la skill `namu-dibujo-personaje`
+(`.claude/skills/namu-dibujo-personaje/`) y pasar su lista final antes de enseñar la prueba.
