@@ -49,6 +49,7 @@ label.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
 .dto{font-weight:700;white-space:nowrap}.dto.g{color:var(--ok)}.dto.b{color:var(--mute)}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{font-size:13px;border-radius:99px;padding:2px 10px;border:1px solid var(--line);white-space:nowrap}
+.pill.m{background:#e3f1e6;color:#1d5b33}
 .pill.u{background:var(--pink);border-color:var(--pink);color:#fff}
 .pill.w{border-color:#d98a00;color:light-dark(#8a5300,#ffc35a)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
@@ -77,8 +78,8 @@ label.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
 <header class="band hero">
   <div class="wrap">
     <div>
-      <h1>Unicornio: hoteles de fin de semana por debajo de su precio normal</h1>
-      <p class="sub">Enero a marzo, viernes a domingo, 2 personas, solo hotel (y experiencias aparte). 4★ o más, nota 4,5 o más, a menos de 1,5 km del centro. Unicornio = al menos un 25 % más barato de lo normal en esa ciudad, o un 5★ al precio de un 4★.</p>
+      <h1>Unicornio: escapadas de fin de semana por debajo de su precio normal</h1>
+      <p class="sub">Sobre todo España: ciudades y montaña (Pirineo, Picos de Europa, Sierra Nevada…), y también Europa. Enero a marzo, viernes a domingo, 2 personas, solo alojamiento. En España vale cualquier tipo de hotel o casa con nota 4,5 o más. Unicornio = al menos un 25 % más barato de lo normal en ese sitio.</p>
       <p class="sub" id="upd" style="margin-top:12px">Cargando datos…</p>
     </div>
     <div class="star" id="star" aria-live="polite">
@@ -97,12 +98,13 @@ label.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
 
 <nav class="bar" aria-label="Filtros">
   <div class="wrap">
-    <select id="fCity" aria-label="Ciudad"><option value="">Todas las ciudades</option></select>
+    <select id="fZone" aria-label="Zona"><option value="es">España (todo)</option><option value="mt">España · montaña</option><option value="ci">España · ciudades</option><option value="eu">Europa</option><option value="">España y Europa</option></select>
+    <select id="fCity" aria-label="Sitio"><option value="">Todos los sitios</option></select>
     <select id="fWk" aria-label="Fin de semana"><option value="">Todos los fines de semana</option></select>
     <label class="chk">Hasta <input type="number" id="fMax" min="50" step="10" value="300" aria-label="Precio máximo por 2 noches"> € / 2 noches</label>
     <label class="chk"><input type="checkbox" id="fUni"> Solo unicornios</label>
-    <label class="chk"><input type="checkbox" id="fApt" checked> Ocultar apartamentos</label>
-    <label class="chk"><input type="checkbox" id="fAir"> Aeropuerto ≤ 40 min</label>
+    <label class="chk"><input type="checkbox" id="fApt"> Ocultar apartamentos</label>
+    <label class="chk"><input type="checkbox" id="fAir"> Europa: aeropuerto ≤ 40 min</label>
     <label class="chk"><input type="checkbox" id="fInc"> Desayuno o spa</label>
     <span class="count" id="count"></span>
   </div>
@@ -122,7 +124,7 @@ label.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
   </div></section>
 
   <section class="band" style="background:var(--card)"><div class="wrap">
-    <h2>La regla de precios de cada ciudad</h2>
+    <h2>La regla de precios de cada sitio</h2>
     <p class="sub" style="margin-bottom:16px">Cada punto es un hotel en un fin de semana. La raya del centro es su precio normal; a la izquierda, más barato. Rosa = unicornio.</p>
     <div class="ruler" id="ruler"></div>
     <div class="legend"><span>−50 %</span><span>normal</span><span>+50 %</span></div>
@@ -131,7 +133,7 @@ label.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
   <section class="band"><div class="wrap">
     <h2>Cómo funciona</h2>
     <div class="how">
-      <div><h3>Qué mira</h3><p>19 ciudades con vuelos desde Alicante o Palma, todos los fines de semana de enero a marzo y el puente del 11 de enero. Cada búsqueda trae unos 20 hoteles de 4★ céntricos.</p></div>
+      <div><h3>Qué mira</h3><p>22 sitios de España (12 ciudades y 10 de montaña) y 19 ciudades de Europa, todos los fines de semana de enero a marzo y el puente del 11 de enero. Cada búsqueda trae unos 20 alojamientos.</p></div>
       <div><h3>Qué es «normal»</h3><p>La mediana de lo que cuestan los 4★ con buena nota de esa ciudad en todos los fines de semana buscados. Así 150 € es chollo en Ámsterdam y caro en Cracovia.</p></div>
       <div><h3>Avisos</h3><p>«Revisar» = más de un 50 % por debajo: puede ser un error o un hostal con estrellas. «Apartamento» = no es hotel clásico.</p></div>
       <div><h3>Aeropuerto</h3><p>Minutos aproximados del centro al aeropuerto principal en transporte público. Milán y Londres pasan de 40.</p></div>
@@ -153,12 +155,14 @@ const links=d=>{const q=encodeURIComponent(d.n+', '+d.c);return [
  ['Booking',`https://www.booking.com/searchresults.es.html?ss=${q}&checkin=${d.ci}&checkout=${d.co}&group_adults=2&no_rooms=1`],
  ['Google',`https://www.google.com/travel/search?q=${q}`]]};
 let D=null;
-const KEY='unicornio-filtros-v2';
-function save(){try{localStorage.setItem(KEY,JSON.stringify({c:$('fCity').value,w:$('fWk').value,m:$('fMax').value,u:$('fUni').checked,a:$('fApt').checked,r:$('fAir').checked,i:$('fInc').checked}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;$('fCity').value=s.c;$('fWk').value=s.w;$('fMax').value=s.m;$('fUni').checked=s.u;$('fApt').checked=s.a;$('fAir').checked=s.r;$('fInc').checked=!!s.i}catch(e){}}
+const inZ=(d,z)=>!z||(z==='eu'?d.z!=='es':d.z==='es'&&(z==='es'||(z==='mt'?d.mt:!d.mt)));
+function cities(){const z=$('fZone').value,cur=$('fCity').value;$('fCity').innerHTML='<option value="">Todos los sitios</option>'+Object.keys(D.norm).filter(k=>inZ({z:D.cities[k]?.z||'eu',mt:D.cities[k]?.mt},z)).sort((a,b)=>a.localeCompare(b,'es')).map(k=>`<option>${esc(k)}</option>`).join('');if([...$('fCity').options].some(o=>o.value===cur))$('fCity').value=cur}
+const KEY='unicornio-filtros-v3';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({z:$('fZone').value,c:$('fCity').value,w:$('fWk').value,m:$('fMax').value,u:$('fUni').checked,a:$('fApt').checked,r:$('fAir').checked,i:$('fInc').checked}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;if(s.z!=null)$('fZone').value=s.z;$('fCity').value=s.c;$('fWk').value=s.w;$('fMax').value=s.m;$('fUni').checked=s.u;$('fApt').checked=s.a;$('fAir').checked=s.r;$('fInc').checked=!!s.i}catch(e){}}
 function card(d){
   const cy=D.cities[d.c]||{};const walk=Math.round(d.km*13);
-  const pills=[d.uni?'<span class="pill u">Unicornio</span>':'', d.s===5?'<span class="pill">5★</span>':'<span class="pill">4★</span>', `<span class="pill">Nota ${esc(d.r.toString().replace('.',','))}</span>`, d.des?'<span class="pill">Desayuno incluido</span>':'', d.spa?'<span class="pill">Spa</span>':'', d.apt?'<span class="pill w">Apartamento</span>':'', d.raro?'<span class="pill w">Revisar: demasiado barato</span>':''].join('');
+  const pills=[d.uni?'<span class="pill u">Unicornio</span>':'', (d.mt?'<span class="pill m">⛰ Montaña</span>':'')+(d.s?`<span class="pill">${d.s}★</span>`:'<span class="pill">Sin estrellas</span>'), `<span class="pill">Nota ${esc(d.r.toString().replace('.',','))}</span>`, d.des?'<span class="pill">Desayuno incluido</span>':'', d.spa?'<span class="pill">Spa</span>':'', d.apt?'<span class="pill w">Apartamento</span>':'', d.raro?'<span class="pill w">Revisar: demasiado barato</span>':''].join('');
   const cls=d.dto>=10?'g':'b';
   return `<article class="card${d.uni?' u':''}">
    <div class="meta">${d.hl?'⭐ ':''}${esc(d.c)} · ${esc(wk(d.ci,d.co))}</div>
@@ -166,19 +170,19 @@ function card(d){
    <div class="pills">${pills}</div>
    <div class="row"><span class="price num">${eur(d.p)}</span><span class="dto ${cls}">${d.dto>0?esc(d.dto)+' % menos':d.dto===0?'precio normal':esc(-d.dto)+' % más'}</span></div>
    <div class="meta">${nts(d)} noches · ${eur(d.p/nts(d))} la noche · normal ${eur(d.norm/2)} la noche en ${esc(d.c)}</div>
-   <div class="meta">${esc(d.km.toString().replace('.',','))} km del centro (~${walk} min a pie) · Aeropuerto ${esc(cy.ap||'')} ~${esc(cy.am||'?')} min</div>
+   <div class="meta">${esc(d.km.toString().replace('.',','))} km del centro (~${walk} min a pie) · ${cy.z==='es'?esc(cy.ap||''):`Aeropuerto ${esc(cy.ap||'')} ~${esc(cy.am||'?')} min`}</div>
    <div class="links">${links(d).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>
   </article>`}
 function render(){
   if(!D)return;save();
-  const c=$('fCity').value,w=$('fWk').value,m=+$('fMax').value||1e9,u=$('fUni').checked,a=$('fApt').checked,r=$('fAir').checked,i=$('fInc').checked;
-  const L=D.deals.filter(d=>(!c||d.c===c)&&(w==='hl'?d.hl:(!w||(d.ci===w&&!d.hl)))&&(!i||d.des||d.spa)&&d.p*2/nts(d)<=m&&(!u||d.uni)&&(!a||!d.apt)&&(!r||(D.cities[d.c]?.am??99)<=40)).sort((x,y)=>(x.raro-y.raro)||(y.uni-x.uni)||(y.dto-x.dto));
+  const z=$('fZone').value,c=$('fCity').value,w=$('fWk').value,m=+$('fMax').value||1e9,u=$('fUni').checked,a=$('fApt').checked,r=$('fAir').checked,i=$('fInc').checked;
+  const L=D.deals.filter(d=>inZ(d,z)&&(!c||d.c===c)&&(w==='hl'?d.hl:(!w||(d.ci===w&&!d.hl)))&&(!i||d.des||d.spa)&&d.p*2/nts(d)<=m&&(!u||d.uni)&&(!a||!d.apt)&&(!r||d.z==='es'||(D.cities[d.c]?.am??99)<=40)).sort((x,y)=>(x.raro-y.raro)||(y.uni-x.uni)||(y.dto-x.dto));
   $('count').textContent=`${L.length} de ${D.deals.length} hoteles`;
-  exps(c);
+  exps(c);ruler();
   $('list').innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nada con estos filtros. Sube el precio máximo o quita «Solo unicornios».</div>';
 }
 function exps(c){
-  const E=D.exp||{};const cs=c?[c]:Object.keys(E);
+  const E=D.exp||{};const z=$('fZone').value;const cs=c?[c]:Object.keys(E).filter(k=>inZ({c:k,z:D.cities[k]?.z||'eu',mt:D.cities[k]?.mt},z));
   const X=cs.flatMap(k=>(E[k]||[]).slice(0,c?4:1).map(x=>({...x,c:k})));
   $('exT').textContent=c?`Experiencias en ${c}`:'Experiencias con buena nota (una por ciudad)';
   $('exp').innerHTML=X.length?X.map(x=>`<article class="card"><div class="meta">${esc(x.c)} · ${esc(x.cat||'')}${x.min?` · ${Math.round(x.min/60*10)/10} h`:''}</div><h3>${esc(x.t)}</h3>
@@ -187,34 +191,35 @@ function exps(c){
    <div class="links"><a href="${esc(x.u)}" target="_blank" rel="noopener">Ver en Viator</a></div></article>`).join(''):'<div class="empty">Sin experiencias para esta ciudad.</div>';
 }
 function hlsec(){
-  const H=D.deals.filter(d=>d.hl&&!d.raro).sort((x,y)=>(y.uni-x.uni)||(y.dto-x.dto)).slice(0,6);
+  const H=D.deals.filter(d=>d.hl&&!d.raro&&d.p*2/nts(d)<=350).sort((x,y)=>((y.z==='es')-(x.z==='es'))||(y.uni-x.uni)||(y.mt-x.mt)||(y.dto-x.dto)).slice(0,6);
   if(!H.length){$('hlsec').hidden=true;return}
   $('hl').innerHTML=H.map(card).join('');
 }
 function hero(){
-  const U=D.deals.filter(d=>d.uni&&!d.hl).sort((x,y)=>y.dto-x.dto);const b=U[0];
+  const U=D.deals.filter(d=>d.uni&&!d.hl&&!d.raro&&d.z==='es'&&d.p*2/nts(d)<=300).sort((x,y)=>(y.mt-x.mt)||(y.dto-x.dto));const b=U[0];
   if(!b){$('star').querySelector('h3').textContent='Hoy no hay unicornios';return}
   $('star').innerHTML=$('star').innerHTML.split('<h3')[0]+`<h3>${esc(b.n)}</h3>
-   <div style="color:#9dbac5">${esc(b.c)} · ${esc(wk(b.ci,b.co))} · ${b.s}★ · nota ${esc(String(b.r).replace('.',','))} · ${esc(String(b.km).replace('.',','))} km del centro</div>
+   <div style="color:#9dbac5">${esc(b.c)} · ${esc(wk(b.ci,b.co))} · ${b.mt?'montaña · ':''}${b.s?b.s+'★ · ':''}nota ${esc(String(b.r).replace('.',','))} · ${esc(String(b.km).replace('.',','))} km del centro</div>
    <div class="big num">${eur(b.p)}</div>
    <div class="was">${nts(b)} noches, dos personas · normal ${eur(b.norm)} · <b style="color:#ff7fb0">${esc(b.dto)} % menos</b></div>
    <div class="links">${links(b).map(([t,u])=>`<a style="color:#e6f4f9" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
 }
 function ruler(){
-  const cs=Object.keys(D.norm).filter(c=>D.deals.some(d=>d.c===c)).sort((a,b)=>Math.max(...D.deals.filter(d=>d.c===b&&!d.hl).map(d=>d.dto))-Math.max(...D.deals.filter(d=>d.c===a&&!d.hl).map(d=>d.dto)));
+  const z=$('fZone').value;const cs=Object.keys(D.norm).filter(c=>inZ({z:D.cities[c]?.z||'eu',mt:D.cities[c]?.mt},z)&&D.deals.some(d=>d.c===c&&!d.hl)).sort((a,b)=>Math.max(...D.deals.filter(d=>d.c===b&&!d.hl).map(d=>d.dto))-Math.max(...D.deals.filter(d=>d.c===a&&!d.hl).map(d=>d.dto)));
   $('ruler').innerHTML=cs.map(c=>{const ds=D.deals.filter(d=>d.c===c&&!d.hl);
     return `<div class="rrow"><span class="rname">${esc(c)}</span><div class="track" role="img" aria-label="${esc(c)}: ${ds.length} hoteles"><span class="mid"></span>${ds.map(d=>{const x=Math.max(2,Math.min(98,50-d.dto));return `<span class="dot${d.uni?' u':''}" style="left:${x}%" title="${esc(d.n)} · ${esc(wk(d.ci,d.co))} · ${eur(d.p)}"></span>`}).join('')}</div><span class="rnorm">${eur(D.norm[c])}</span></div>`}).join('');
 }
+$('fZone').addEventListener('change',()=>{cities();render()});
 ['fCity','fWk','fMax','fUni','fApt','fAir','fInc'].forEach(id=>$(id).addEventListener(id==='fMax'?'input':'change',render));
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
   D=d;
-  Object.keys(D.norm).sort().forEach(c=>$('fCity').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+  
   if(D.highlight)$('fWk').insertAdjacentHTML('beforeend',`<option value="hl">⭐ ${esc(D.highlight.label)} (${esc(wk(D.highlight.ci,D.highlight.co))})</option>`);
   D.weekends.forEach(([a,b])=>$('fWk').insertAdjacentHTML('beforeend',`<option value="${esc(a)}">${esc(wk(a,b))}</option>`));
-  load();
+  const ls=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}})();if(ls&&ls.z!=null)$('fZone').value=ls.z;cities();load();
   const g=new Date(D.gen);
   $('upd').textContent=`Actualizado: ${isNaN(g)?D.gen:g.toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} · ${D.deals.length} hoteles · ${D.deals.filter(x=>x.uni).length} unicornios`;
-  hero();hlsec();ruler();render();
+  hero();hlsec();render();
 }).catch(e=>{$('upd').textContent='No se pudieron cargar los datos ('+e.message+'). Vuelve a abrir la página.'});
 }
 </script>
