@@ -4769,7 +4769,7 @@ function render(){
     <div style="margin-top:12px">
       <div id="compare">
         <h3>${t('Compare cabin fares · per person')}</h3>
-        ${catLegend()}<table>${cmpHead}${cmpTop}${cmpRest}</table>${promoFoot()}
+        ${c && promoIn(c.c) ? '' : genOfferHtml()}${catLegend()}<table>${cmpHead}${cmpTop}${cmpRest}</table>${promoFoot()}
               </div>
     </div>
     ${nextBox()}${sheetFooter()}`;
