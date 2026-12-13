@@ -3969,7 +3969,7 @@ const I18N = {
     "Veranda": "Varanda",
     "Ocean View": "Vista para o mar",
     "Inside": "Interna",
-    "Your next adventure": "Sua próxima aventura", "What's next?": "E depois?", "Begin earlier?": "Que tal começar antes?", "Keep sailing": "Continue navegando com a gente",
+    "Your next adventure": "Sua próxima aventura", "What's next?": "E depois?", "Applicable on categories {r}.": "Válido para as categorias {r}.", "Begin earlier?": "Que tal começar antes?", "Keep sailing": "Continue navegando com a gente",
     "Continue your journey": "Continue sua viagem",
     "days": "dias",
     "Combine both sailings as consecutive voyages and receive an additional 5% savings.*": "Combine as duas viagens como cruzeiros consecutivos e receba 5% de economia adicional.*",
@@ -4048,7 +4048,7 @@ const I18N = {
     "Veranda": "Veranda",
     "Ocean View": "Meerblick",
     "Inside": "Innen",
-    "Your next adventure": "Ihr nächstes Abenteuer", "What's next?": "Wie geht es weiter?", "Begin earlier?": "Früher aufbrechen?", "Keep sailing": "Reisen Sie mit uns weiter",
+    "Your next adventure": "Ihr nächstes Abenteuer", "What's next?": "Wie geht es weiter?", "Applicable on categories {r}.": "Gilt für die Kategorien {r}.", "Begin earlier?": "Früher aufbrechen?", "Keep sailing": "Reisen Sie mit uns weiter",
     "Continue your journey": "Setzen Sie Ihre Reise fort",
     "days": "Tage",
     "Combine both sailings as consecutive voyages and receive an additional 5% savings.*": "Kombinieren Sie beide Reisen als Anschlussreise und erhalten Sie zusätzlich 5% Ersparnis.*",
@@ -4127,7 +4127,7 @@ const I18N = {
     "Veranda": "Balcón",
     "Ocean View": "Exterior",
     "Inside": "Interior",
-    "Your next adventure": "Su próxima aventura", "What's next?": "¿Seguimos viajando?", "Begin earlier?": "¿Empezamos antes?", "Keep sailing": "Continúe su viaje con nosotros",
+    "Your next adventure": "Su próxima aventura", "What's next?": "¿Seguimos viajando?", "Applicable on categories {r}.": "Válido para las categorías {r}.", "Begin earlier?": "¿Empezamos antes?", "Keep sailing": "Continúe su viaje con nosotros",
     "Continue your journey": "Continúe su viaje",
     "days": "días",
     "Combine both sailings as consecutive voyages and receive an additional 5% savings.*": "Combine ambas travesías como cruceros consecutivos y obtenga un 5% de ahorro adicional.*",
@@ -4652,6 +4652,16 @@ function routeImport(html, url){
 // Generic sheet: route, itinerary, availability and what's included (no personal prices, no amenities).
 // General price list, printed on both sides: page 1 = voyage (large map, itinerary, benefits), page 2 = prices.
 const GEN_MAP_H = 400;
+// General price list: the web offer (e.g. Holiday sale) in large type above the prices, with the categories it covers.
+function genOfferHtml(){
+  const w = data && data.webPromo;
+  if (!w || multiPromo() || !(w.pct > 0)) return '';
+  const nm = promoName(w);
+  const rng = w.from ? (w.to && w.to !== w.from ? w.from + '\u2013' + w.to : w.from) : '';
+  return '<div class="offerline" style="margin:4px 0 6px">' +
+    (nm ? '<div class="offname">' + esc(t('{n} \u00b7 {p}% savings included', { n: nm, p: w.pct })) + '</div>' : '<div>' + esc(t('Promotional fare includes the special offer: {p}% savings.', { p: w.pct })) + '</div>') +
+    (rng ? '<div>' + esc(t('Applicable on categories {r}.', { r: rng })) + '</div>' : '') + '</div>';
+}
 function genericSheet(){
   const it = data.itinerary, half = Math.ceil(it.length / 2);
   const col = part => '<table class="itin">' + part.map(d => '<tr class="' + dayClass(d) + '"><td style="width:30%"><b>' + esc(tDate(d.label)) + '</b>' + segTag(d) + '</td><td>' + itinCell(d) + '</td></tr>').join('') + '</table>';
@@ -4664,7 +4674,7 @@ function genericSheet(){
     '<div style="margin-top:10px"><h3>' + t('Route') + '</h3>' + routeSVG(it, half > 8 ? Math.max(240, GEN_MAP_H - (half - 8) * 35) : Math.max(240, Math.min(GEN_MAP_H, GEN_MAP_H - (half - 4) * 30))) + '</div>' +
     '<div style="margin-top:12px"><h3>' + t('Day-by-day itinerary') + '</h3><div class="itin2">' + col(it.slice(0, half)) + col(it.slice(half)) + '</div></div>' +
     '<div style="margin-top:12px" class="two' + (half > 8 ? ' pgbreak' : '') + '"><div>' + wiBlock() + '</div><div>' + obBlock() + '</div></div>' +
-    '<div class="' + (half > 8 ? '' : 'pgbreak') + '" style="margin-top:12px"><h3>' + esc(t('Price list per person (after {p}% onboard saving)', { p: onb })) + '</h3>' + catLegend() + '<table><tr><th>' + t('Category') + '</th><th class="c">' + t('Availability') + '</th><th class="c">' + t('Promotional fare') + '<div class="thsub">(' + t('price per person') + ')</div></th><th class="r">' + esc(t('With {p}% onboard', { p: onb })) + '</th>' + (soloOn() ? '<th class="r">' + t('Single traveler') + '</th>' : '') + '</tr>' + prices + '</table>' + promoFoot() + (soloOn() ? '' : '<div class="note" style="font-size:10px">' + esc(t('Onboard savings of up to 15% may apply depending on the voyage; your final saving is confirmed at booking.')) + '</div>') + (soloOn() ? '<div class="note">' + soloNote() + '</div>' : '') + '</div>' +
+    '<div class="' + (half > 8 ? '' : 'pgbreak') + '" style="margin-top:12px"><h3>' + esc(t('Price list per person (after {p}% onboard saving)', { p: onb })) + '</h3>' + genOfferHtml() + catLegend() + '<table><tr><th>' + t('Category') + '</th><th class="c">' + t('Availability') + '</th><th class="c">' + t('Promotional fare') + '<div class="thsub">(' + t('price per person') + ')</div></th><th class="r">' + esc(t('With {p}% onboard', { p: onb })) + '</th>' + (soloOn() ? '<th class="r">' + t('Single traveler') + '</th>' : '') + '</tr>' + prices + '</table>' + promoFoot() + (soloOn() ? '' : '<div class="note" style="font-size:10px">' + esc(t('Onboard savings of up to 15% may apply depending on the voyage; your final saving is confirmed at booking.')) + '</div>') + (soloOn() ? '<div class="note">' + soloNote() + '</div>' : '') + '</div>' +
     nextBox() + sheetFooter();
 }
 
@@ -4759,7 +4769,7 @@ function render(){
     <div style="margin-top:12px">
       <div id="compare">
         <h3>${t('Compare cabin fares · per person')}</h3>
-        ${catLegend()}<table>${cmpHead}${cmpTop}${cmpRest}</table>${promoFoot()}
+        ${c && promoIn(c.c) ? '' : genOfferHtml()}${catLegend()}<table>${cmpHead}${cmpTop}${cmpRest}</table>${promoFoot()}
               </div>
     </div>
     ${nextBox()}${sheetFooter()}`;
