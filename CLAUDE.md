@@ -54,6 +54,13 @@ Higgsfield con `happy_wan` usando la vista previa 3D como guía. Es la norma par
 Rico, Namu y demás personajes cuando tengan que moverse por un sitio. Siempre con las reglas
 de créditos de JC: precio antes, una prueba barata y máximo dos intentos por escena.
 
+## Vídeos explicativos hechos con código (pedido por JC el 13 dic 2026)
+
+Skill `lemo-opuscar` en `.claude/skills/` (de lemomo-ai/lemo-opuscar): 99 estilos de vídeo
+(acuarela, óleo, ukiyo-e, pizarra, 3D…) que Claude monta solo con código, sin gastar créditos.
+Resumen en castellano en `LEEME-JC.md` de esa carpeta. Necesita ffmpeg 7+ (el contenedor trae
+el 6). Textos de la skill con licencia no comercial; los vídeos que salgan son de JC.
+
 ## Datos del proyecto
 
 - Netlify publica solo la carpeta `public/` (ver `netlify.toml`); el resto del repositorio no se ve en la web.
