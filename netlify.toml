@@ -1,3 +1,9 @@
 # Only the app is published. Working files (CLAUDE.md, this file...) stay out of the website.
 [build]
   publish = "public"
+
+# Guest summaries: /guest/ serves the same app, which only displays the summary carried in the link.
+[[redirects]]
+  from = "/guest/*"
+  to = "/index.html"
+  status = 200

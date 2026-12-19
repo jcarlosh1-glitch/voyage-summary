@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>var GUEST_PATH=/^\/guest(\/|$)/.test(location.pathname);if(GUEST_PATH&&!/^#q=/.test(location.hash))document.documentElement.style.visibility='hidden';</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voyage Summary Builder</title>
@@ -4937,10 +4937,22 @@ $('sbShare').addEventListener('click', async () => {
 
 // ---- QR code: the quote travels inside the link (after #), so nothing is stored on any server. ----
 const STD_DISC = '*Fares shown are per guest based on double occupancy, unless otherwise noted. Fares are capacity controlled, subject to availability and subject to change at any time without notice. Airfare is not included in the displayed fares but may be arranged for an additional cost. Promotional offers may be subject to additional terms and conditions. Standard terms apply. View complete Terms and Conditions';
-const VIEWER_URL_DEFAULT = 'https://www.jccruisesummary.com/';
+const VIEWER_URL_DEFAULT = 'https://www.jccruisesummary.com/guest/';
+// /guest/ without a summary in the link: a short note for the guest, never the editor.
+function guestOnly(){
+  document.title = 'Oceania Cruises · Future Cruise';
+  document.body.className = 'guestonly';
+  document.body.innerHTML = '<div class="go-wrap"><div class="go-card"><div class="go-brand">OCEANIA CRUISES</div><div class="go-rule"></div><h1>Your voyage summary</h1><p>This page opens the personal voyage summary prepared for you by our Future Cruise team. Please scan the QR code you received on board.</p><p class="go-small">Visit the Future Cruise Consultant office for more information.</p></div></div>';
+  const st = document.createElement('style');
+  st.textContent = 'body.guestonly{margin:0;background:#0b1f3a;font-family:Georgia,"Times New Roman",serif;color:#fff}.go-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}.go-card{max-width:520px;text-align:center}.go-brand{letter-spacing:.32em;font-size:13px;color:#c9a75c}.go-rule{width:56px;height:1px;background:#c9a75c;margin:18px auto 26px}.go-card h1{font-weight:400;font-size:32px;margin:0 0 18px}.go-card p{font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#dfe6ef;margin:0 0 14px}.go-card .go-small{font-size:14px;color:#c9a75c;margin-top:26px}';
+  document.head.appendChild(st);
+}
+// Guests open their summary on /guest/: a public page that only shows the summary carried in the link.
 function viewerUrl(){
-  if (/^https?:$/.test(location.protocol)) return location.origin + location.pathname;
-  try { return localStorage.getItem('vsbViewerUrl') || VIEWER_URL_DEFAULT; } catch (e) { return VIEWER_URL_DEFAULT; }
+  if (/^https?:$/.test(location.protocol)) return location.origin + '/guest/';
+  let u = VIEWER_URL_DEFAULT;
+  try { u = localStorage.getItem('vsbViewerUrl') || VIEWER_URL_DEFAULT; } catch (e) {}
+  return /\/guest\/?$/.test(u) ? u : u.replace(/\/?$/, '/guest/');
 }
 const FIELD_IDS = ['market', 'lang', 'shipPg', 'genericMode', 'onbOn', 'onbPct', 'consOn', 'consPct', 'occ', 'soloPct', 'wpOn', 'pubOn', 'shipIn'].concat(SIG_IDS, NV_IDS);
 function snapshot(){
@@ -5012,7 +5024,7 @@ $('vShare').addEventListener('click', async () => {
 });
 // Prepare the PDF on the guest's phone as soon as the quote opens, so Share works on the first tap.
 window.addEventListener('hashchange', () => { if (/^#q=/.test(location.hash) || document.body.classList.contains('viewer')) location.reload(); });
-openViewer().then(isV => { if (isV && data) setTimeout(async () => { try { viewerPdf = new File([await buildPdf()], pdfName(), { type: 'application/pdf' }); } catch (e) {} }, 400); else if (!isV) maybeCover(); });
+openViewer().then(isV => { if (isV && data) setTimeout(async () => { try { viewerPdf = new File([await buildPdf()], pdfName(), { type: 'application/pdf' }); } catch (e) {} }, 400); else if (!isV) { if (GUEST_PATH) guestOnly(); else maybeCover(); } document.documentElement.style.visibility = ''; });
 // Landing cover: editor only (never on guest #q= links), shown once per calendar day in the office.
 function hideCover(){ document.documentElement.classList.remove('showcover'); const c = $('cover'); if (c) c.classList.remove('show'); }
 function maybeCover(){ const c = $('cover'); if (c) c.classList.add('show'); }

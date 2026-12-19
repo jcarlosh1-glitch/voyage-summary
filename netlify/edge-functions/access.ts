@@ -219,6 +219,16 @@ export default async (request: Request, context: Context) => {
     });
   }
 
+  // Guest summaries (QR / WhatsApp links): public, show only the summary carried in the link.
+  if (url.pathname === "/guest" || url.pathname.startsWith("/guest/")) {
+    const response = await context.next();
+    const out = new Response(response.body, response);
+    out.headers.set("cache-control", "no-cache");
+    out.headers.set("x-robots-tag", "noindex, nofollow");
+    secure(out.headers, APP_CSP);
+    return out;
+  }
+
   if (active.length === 0) return page({ status: 503, locked: true });
 
   if (await isSignedIn(request)) {
